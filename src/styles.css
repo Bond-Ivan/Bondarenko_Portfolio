@@ -665,6 +665,13 @@ h1,h2,h3,h4,p,figure {
   height:100%;
   object-fit:cover
 }
+.case-image:not(.case-image--framed) {
+  height:auto;
+  aspect-ratio:1693 / 681
+}
+.case-image:not(.case-image--framed) img {
+  object-fit:contain
+}
 .case-image--framed {
   padding:clamp(16px,3vw,32px)
 }
@@ -1293,6 +1300,10 @@ h1,h2,h3,h4,p,figure {
   }
   .case-image {
     height:245px
+  }
+  .case-image:not(.case-image--framed) {
+    height:auto;
+    aspect-ratio:507 / 368
   }
   .case-details {
     margin:42px 0 32px
