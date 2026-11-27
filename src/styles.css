@@ -580,6 +580,8 @@ h1,h2,h3,h4,p,figure {
   font-weight:700;
   margin-bottom:14px
 }
+.form-error p { margin:0 0 8px }
+.form-error a { color:#11141b; text-decoration:none }
 .submit-button {
   align-self:flex-start;
   min-width:265px

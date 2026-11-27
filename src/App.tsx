@@ -74,6 +74,7 @@ function ContactForm({ language }: { language: Language }) {
   const nameError = touched && !values.from_name.trim();
   const messageError = touched && !values.message.trim();
   const change = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setValues({ ...values, [event.target.name]: event.target.value });
+  const fallbackHref = `mailto:${contactEmail}?subject=${encodeURIComponent(pick('Заявка с сайта-портфолио', 'Portfolio inquiry', language))}&body=${encodeURIComponent(`${values.message.trim()}\n\n${values.from_name.trim()}\n${values.email.trim()}`)}`;
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setTouched(true);
     if (!values.from_name.trim() || !values.message.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) return;
@@ -81,13 +82,17 @@ function ContactForm({ language }: { language: Language }) {
     try {
       await emailjs.send('service_ontefvr', 'template_mcfwvdk', values, { publicKey: 'QzCyi7W2RYNvOoqnW' });
       setStatus('success'); setValues({ from_name: '', email: '', message: '' }); setTouched(false);
-    } catch (error) { console.error('EmailJS send failed', error); setStatus('error'); }
+    } catch (error) {
+      const response = error as { status?: number; text?: string };
+      console.error('EmailJS send failed', response.status, response.text);
+      setStatus('error');
+    }
   }
   return <div className="contact-card" aria-live="polite"><h3>{pick('Написать Ивану', 'Write to Ivan', language)}</h3>{status === 'success' ? <div className="form-success"><span className="check-icon" aria-hidden="true">✓</span><h4>{pick('Сообщение отправлено', 'Message sent', language)}</h4><p>{pick('Спасибо! Отвечу на почту, которую вы указали.', 'Thank you! I’ll reply to the email address you provided.', language)}</p><button className="button button-dark" type="button" onClick={() => setStatus('idle')}>{pick('Написать ещё', 'Write again', language)} <Arrow /></button></div> : <form onSubmit={submit} noValidate>
     <label htmlFor="contact-name">{pick('Как к вам обращаться', 'Your name', language)}</label><input id="contact-name" name="from_name" type="text" autoComplete="name" value={values.from_name} onChange={change} aria-invalid={nameError} aria-describedby={nameError ? 'name-error' : undefined} placeholder={pick('Ваше имя', 'Your name', language)} disabled={status === 'sending'} />{nameError && <span className="field-error" id="name-error">{pick('Укажите ваше имя.', 'Please enter your name.', language)}</span>}
     <label htmlFor="contact-email">{pick('Электронная почта', 'Email address', language)}</label><input id="contact-email" name="email" type="email" autoComplete="email" value={values.email} onChange={change} aria-invalid={emailError} aria-describedby={emailError ? 'email-error' : undefined} placeholder="name@example.com" disabled={status === 'sending'} />{emailError && <span className="field-error" id="email-error">{pick('Укажите полный адрес почты.', 'Enter a complete email address.', language)}</span>}
     <label htmlFor="contact-message">{pick('Что нужно сделать?', 'What do you need?', language)}</label><textarea id="contact-message" name="message" value={values.message} onChange={change} aria-invalid={messageError} aria-describedby={messageError ? 'message-error' : undefined} placeholder={pick('Пара слов о проекте', 'A few words about your project', language)} disabled={status === 'sending'} />{messageError && <span className="field-error" id="message-error">{pick('Опишите задачу.', 'Please describe your project.', language)}</span>}
-    {status === 'error' && <p className="form-error" role="alert">{pick('Не удалось отправить сообщение. Попробуйте ещё раз.', 'The message could not be sent. Please try again.', language)}</p>}
+    {status === 'error' && <div className="form-error" role="alert"><p>{pick('Отправка через форму сейчас недоступна. Сообщение осталось в полях.', 'The form is temporarily unavailable. Your message is still here.', language)}</p><a href={fallbackHref}>{pick('Открыть письмо с вашим текстом', 'Open an email with your message', language)} <Arrow /></a></div>}
     <button className="button button-dark submit-button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? pick('Отправляем…', 'Sending…', language) : pick('Отправить сообщение', 'Send message', language)}{status !== 'sending' && <Arrow />}</button>
   </form>}</div>;
 }
