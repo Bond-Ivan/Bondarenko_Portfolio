@@ -37,8 +37,9 @@ function Arrow({ diagonal = true }: { diagonal?: boolean }) { return <span aria-
 
 function Hero({ language }: { language: Language }) {
   return <section className="hero" aria-labelledby="hero-heading"><div className="container hero-container">
-    <div className="hero-content"><p className="hero-eyebrow">{l(content.hero.eyebrow, language)}</p><h1 id="hero-heading">{l(content.hero.title, language)}</h1><p className="hero-description">{l(content.hero.description, language)}</p><div className="hero-actions"><Link className="button button-orange" to="/?section=contacts">{pick('Обсудить задачу', 'Discuss a project', language)} <Arrow /></Link><Link className="text-link" to="/?section=works">{pick('Смотреть работы', 'Explore work', language)} <Arrow diagonal={false} /></Link></div></div>
-    <figure className="hero-visual"><picture><source media="(max-width: 700px)" srcSet={asset('/design/02-01.jpeg')} /><img src={asset('/design/01-01.jpeg')} alt={pick('Коллекция виниловых обложек проектов', 'Vinyl sleeves representing the project collection', language)} fetchPriority="high" /></picture><figcaption>Advolatum&nbsp; / &nbsp;{pick('Интернет-магазин', 'Online store', language)}</figcaption></figure>
+    <div className="hero-content"><p className="hero-eyebrow">{l(content.hero.eyebrow, language)}</p><h1 id="hero-heading">{l(content.hero.title, language)}</h1><p className="hero-description">{l(content.hero.description, language)}</p></div>
+    <figure className="hero-visual" role="img" aria-label={pick('Коллекция виниловых обложек проектов', 'Vinyl sleeves representing the project collection', language)}><figcaption>Advolatum&nbsp; / &nbsp;{pick('Интернет-магазин', 'Online store', language)}</figcaption></figure>
+    <div className="hero-actions"><Link className="button button-orange" to="/?section=contacts">{pick('Обсудить задачу', 'Discuss a project', language)} <Arrow /></Link><Link className="text-link" to="/?section=works">{pick('Смотреть работы', 'Explore work', language)} <Arrow diagonal={false} /></Link></div>
     <div className="hero-footer"><span>{l(content.hero.location, language)}</span><span>{pick('Коллекция из 5 работ', 'Collection of 5 projects', language)}</span></div>
   </div></section>;
 }

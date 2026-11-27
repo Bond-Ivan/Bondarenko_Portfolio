@@ -190,15 +190,13 @@ h1,h2,h3,h4,p,figure {
   color:white
 }
 .hero-container {
-  min-height:566px;
   position:relative;
-  display:grid;
-  grid-template-columns:47% 53%;
-  align-items:start
+  isolation:isolate
 }
 .hero-content {
   position:relative;
   z-index:1;
+  width:min(54%,610px);
   padding-top:56px
 }
 .hero-eyebrow {
@@ -224,6 +222,8 @@ h1,h2,h3,h4,p,figure {
   display:flex;
   align-items:center;
   gap:30px;
+  position:relative;
+  z-index:2;
   margin-top:34px
 }
 .text-link {
@@ -236,28 +236,25 @@ h1,h2,h3,h4,p,figure {
 }
 .hero-visual {
   position:absolute;
-  left:48%;
-  right:-56px;
-  top:47px;
-  height:450px;
-  overflow:hidden
-}
-.hero-visual img {
-  width:100%;
-  height:100%;
-  object-fit:cover
+  z-index:0;
+  top:70px;
+  right:0;
+  bottom:75px;
+  width:55%;
+  background-image:url('./assets/hero-vinyl-cutout.webp');
+  background-repeat:no-repeat;
+  background-position:right center;
+  background-size:contain;
+  pointer-events:none
 }
 .hero-visual figcaption {
   display:none
 }
 .hero-footer {
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
   display:flex;
   justify-content:space-between;
   border-top:1px solid #344051;
+  margin-top:50px;
   padding:14px 0 13px;
   color:#b9c3d6;
   font-size:13px
@@ -285,7 +282,7 @@ h1,h2,h3,h4,p,figure {
 .featured-project {
   display:grid;
   grid-template-columns:53% 47%;
-  aspect-ratio:1168/365;
+  min-height:365px;
   background:#11182c;
   border-radius:4px;
   overflow:hidden;
@@ -325,7 +322,7 @@ h1,h2,h3,h4,p,figure {
   margin-top:12px
 }
 .featured-info .button {
-  margin-top:auto
+  margin-top:32px
 }
 .project-grid {
   display:grid;
@@ -761,8 +758,20 @@ h1,h2,h3,h4,p,figure {
     gap:12px
   }
   .hero-visual {
-    right:-32px;
-    left:47%
+    position:relative;
+    top:auto;
+    right:auto;
+    bottom:auto;
+    width:min(100%,720px);
+    aspect-ratio:3/2;
+    margin:12px auto 0;
+    background-position:center
+  }
+  .hero-content {
+    width:100%
+  }
+  .hero-actions {
+    margin-top:20px
   }
   .hero h1 {
     font-size:48px
@@ -788,7 +797,9 @@ h1,h2,h3,h4,p,figure {
 }
 @media(max-width:780px) {
   .site-header {
-    height:70px
+    height:70px;
+    background:#111a2c;
+    border-bottom:1px solid #465269
   }
   .header-inner {
     border:0
@@ -867,10 +878,6 @@ h1,h2,h3,h4,p,figure {
     gap:11px;
     color:#b9c3d6
   }
-  .hero-container {
-    grid-template-columns:1fr;
-    min-height:760px
-  }
   .hero-content {
     padding-top:45px
   }
@@ -881,19 +888,11 @@ h1,h2,h3,h4,p,figure {
     margin-top:26px
   }
   .hero-visual {
-    left:25%;
-    top:300px;
-    height:330px;
-    right:-32px;
-    opacity:1
+    width:100%;
+    margin-top:18px
   }
   .hero-actions {
-    position:relative;
-    z-index:2;
-    margin-top:355px
-  }
-  .hero-footer {
-    bottom:0
+    margin-top:22px
   }
   .works {
     padding-top:50px
@@ -902,7 +901,7 @@ h1,h2,h3,h4,p,figure {
     font-size:58px
   }
   .featured-project {
-    height:330px
+    min-height:0
   }
   .featured-info h3 {
     font-size:36px
@@ -975,13 +974,8 @@ h1,h2,h3,h4,p,figure {
   .language-switch button {
     font-size:12px
   }
-  .hero-container {
-    width:100%;
-    min-height:700px;
-    display:block
-  }
   .hero-content {
-    padding:62px 20px 0
+    padding-top:40px
   }
   .hero-eyebrow {
     display:none
@@ -998,43 +992,31 @@ h1,h2,h3,h4,p,figure {
     margin-top:25px
   }
   .hero-visual {
-    left:0;
-    right:0;
-    top:250px;
-    height:260px;
-    opacity:1;
-    overflow:visible
-  }
-  .hero-visual img {
-    object-fit:cover
+    margin-top:20px
   }
   .hero-visual figcaption {
     display:block;
     position:absolute;
-    top:275px;
-    left:20px;
+    bottom:-19px;
+    left:0;
     right:0;
     color:#b9c3d6;
     font-size:14px
   }
   .hero-actions {
-    position:absolute;
-    left:20px;
-    top:565px;
-    margin:0;
     display:flex;
     flex-direction:column;
     align-items:flex-start;
-    gap:30px
+    gap:24px;
+    margin-top:48px
   }
   .hero-actions .button {
     min-width:188px
   }
   .hero-footer {
-    left:20px;
-    right:20px;
-    border:0;
-    bottom:10px;
+    border-top:1px solid #344051;
+    margin-top:36px;
+    min-height:1px;
     padding:0
   }
   .hero-footer span {
@@ -1096,7 +1078,7 @@ h1,h2,h3,h4,p,figure {
     color:#193ec1;
     padding:0;
     min-height:0;
-    margin-top:10px;
+    margin-top:20px;
     font-size:15px
   }
   .featured-info .button .arrow {
@@ -1169,7 +1151,7 @@ h1,h2,h3,h4,p,figure {
     padding:45px 0 50px
   }
   .experience h2 {
-    font-size:52px;
+    font-size:clamp(38px,12vw,52px);
     line-height:1.05;
     max-width:350px;
     margin-bottom:35px
@@ -1428,7 +1410,16 @@ a::after {
 }
 a:hover::after,a:focus-visible::after { width:100% }
 .project-cover::after,.featured-image::after { bottom:0; height:3px; background:#fff }
+.button::after { bottom:0 }
 .text-link:hover,.project-title:hover,.contact-links a:hover,.back-link:hover,.footer a:hover,.resume-links a { text-decoration:none }
+
+@media (max-width:360px) {
+  .header-inner { gap:10px }
+  .brand strong { font-size:17px }
+  .brand span { font-size:11px }
+  .header-actions { gap:10px }
+  .menu-button { width:28px }
+}
 
 .route-stage {
   opacity:1;
