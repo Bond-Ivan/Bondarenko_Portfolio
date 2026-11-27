@@ -1,0 +1,207 @@
+{
+  "name": {
+    "ru": "Иван Дмитриевич Бондаренко",
+    "en": "Ivan Dmitrievich Bondarenko"
+  },
+  "title": {
+    "ru": "Frontend-разработчик · React и TypeScript",
+    "en": "Frontend Developer · React and TypeScript"
+  },
+  "location": {
+    "ru": "Москва, Россия",
+    "en": "Moscow, Russia"
+  },
+  "summary": {
+    "ru": "Разрабатываю корпоративные веб-приложения на React и TypeScript: от проработки требований и архитектуры компонентов до выпуска в production. Работал со сложной бизнес-логикой, формами, REST API и автоматизированным тестированием. Участвую в технических решениях, Code Review и развитии команды.",
+    "en": "I build corporate web applications with React and TypeScript, from requirements and component architecture through production release. My work covers complex business logic, forms, REST APIs and automated testing. I contribute to technical decisions, code reviews and team development."
+  },
+  "contacts": {
+    "email": "bond.front@gmail.com",
+    "telegram": "@frontendeeer",
+    "telegramUrl": "https://t.me/frontendeeer",
+    "github": "github.com/Bond-Ivan",
+    "githubUrl": "https://github.com/Bond-Ivan",
+    "portfolio": "bond-ivan.github.io/Bondarenko_Portfolio",
+    "portfolioUrl": "https://bond-ivan.github.io/Bondarenko_Portfolio/"
+  },
+  "experience": [
+    {
+      "period": {
+        "ru": "Апрель 2024 — настоящее время",
+        "en": "April 2024 — present"
+      },
+      "company": {
+        "ru": "Райффайзенбанк",
+        "en": "Raiffeisenbank"
+      },
+      "role": {
+        "ru": "Frontend-разработчик",
+        "en": "Frontend Developer"
+      },
+      "url": "https://www.raiffeisen.ru/",
+      "intro": {
+        "ru": "Разработка внутренней маркетинговой платформы для управления кампаниями, аудиториями, контентом и клиентскими коммуникациями. Работа в команде из двух frontend-разработчиков; самостоятельное ведение задач от требований до production.",
+        "en": "Developing an internal marketing platform for campaigns, audiences, content and customer communications. Working in a two-person frontend team and delivering features independently from requirements to production."
+      },
+      "bullets": [
+        {
+          "ru": "Участвовал в разделении процесса маркетинговых активностей на Campaigns и Content Registry: контент и условия его показа стали управляться независимо, а материалы — переиспользоваться в разных кампаниях.",
+          "en": "Helped split marketing activities into Campaigns and Content Registry, enabling independent management of content and display rules and reuse across campaigns."
+        },
+        {
+          "ru": "Реализовал ключевые части реестра контента, многошагового конструктора кампаний и интерфейсов управления аудиториями: сложная бизнес-логика, динамические формы, валидация и REST API.",
+          "en": "Built key parts of the content registry, multi-step campaign builder and audience management interfaces, including complex business logic, dynamic forms, validation and REST API integration."
+        },
+        {
+          "ru": "Разработал более девяти переиспользуемых UI-компонентов. Рефакторинг выбора аудитории сократил код формы на 63% и позволил применять общую логику в трёх местах приложения.",
+          "en": "Created 9+ reusable UI components. Refactoring audience selection reduced form code by 63% and reused the shared logic in three parts of the application."
+        },
+        {
+          "ru": "Написал не менее 90 автоматизированных тестовых сценариев; проводил Code Review, участвовал в рефакторинге и технических решениях.",
+          "en": "Wrote at least 90 automated test scenarios; conducted code reviews and contributed to refactoring and technical decisions."
+        },
+        {
+          "ru": "Добавил идентификатор страницы в 32 точки формирования аналитических событий маркетинговых коммуникаций.",
+          "en": "Added a page identifier to 32 marketing communication analytics event points."
+        },
+        {
+          "ru": "Помогал стажёру освоиться в проекте и работал с системными аналитиками, backend-разработчиками и QA-инженерами.",
+          "en": "Mentored an intern and collaborated with systems analysts, backend developers and QA engineers."
+        }
+      ],
+      "stack": "React, TypeScript, JavaScript, React Hook Form, Yup, TanStack Query, REST API, Jest, React Testing Library, Playwright, Git, GitLab CI/CD"
+    },
+    {
+      "period": {
+        "ru": "Февраль — март 2024",
+        "en": "February — March 2024"
+      },
+      "company": {
+        "ru": "Банк ДОМ.РФ",
+        "en": "DOM.RF Bank"
+      },
+      "role": {
+        "ru": "Тестировщик ПО",
+        "en": "Software QA Engineer"
+      },
+      "url": "https://дом.рф/",
+      "intro": {
+        "ru": "Функциональное, регрессионное и UI-тестирование веб-приложений.",
+        "en": "Functional, regression and UI testing of web applications."
+      },
+      "bullets": [
+        {
+          "ru": "Составлял тест-кейсы и матрицу покрытия требований, выявлял и документировал дефекты.",
+          "en": "Prepared test cases and requirements coverage matrices; identified and documented defects."
+        },
+        {
+          "ru": "Использовал Chrome DevTools для диагностики и проверял функциональность перед релизами.",
+          "en": "Used Chrome DevTools for diagnostics and verified functionality before releases."
+        }
+      ],
+      "stack": "Chrome DevTools"
+    },
+    {
+      "period": {
+        "ru": "Сентябрь — ноябрь 2023",
+        "en": "September — November 2023"
+      },
+      "company": {
+        "ru": "Фриланс и собственные проекты",
+        "en": "Freelance and personal projects"
+      },
+      "role": {
+        "ru": "Frontend-разработчик",
+        "en": "Frontend Developer"
+      },
+      "url": "https://bond-ivan.github.io/Bondarenko_Portfolio/",
+      "intro": {
+        "ru": "Разработка сайтов и лендингов с нуля для собственных проектов и частных заказов.",
+        "en": "Built websites and landing pages from scratch for personal projects and private clients."
+      },
+      "bullets": [
+        {
+          "ru": "С партнёром разрабатывал, запускал и сопровождал проект Cripto dog в криптовалютной тематике.",
+          "en": "Co-developed, launched and maintained the crypto-related Cripto dog project with a partner."
+        },
+        {
+          "ru": "Реализовывал компонентную структуру React-приложений, маршрутизацию и управление состоянием.",
+          "en": "Implemented component architecture, routing and state management in React applications."
+        },
+        {
+          "ru": "Адаптировал интерфейсы для мобильных и десктопных устройств, исправлял ошибки и развивал функциональность.",
+          "en": "Made interfaces responsive across mobile and desktop, fixed bugs and extended features."
+        }
+      ],
+      "stack": "React, JavaScript, HTML5, CSS3, Git"
+    }
+  ],
+  "education": [
+    {
+      "year": "2025",
+      "institution": {
+        "ru": "РГУ нефти и газа имени И. М. Губкина",
+        "en": "Gubkin Russian State University of Oil and Gas"
+      },
+      "detail": {
+        "ru": "Высшее образование · Юридический факультет, корпоративные отношения и информационные технологии",
+        "en": "Higher education · Faculty of Law, corporate relations and information technology"
+      }
+    },
+    {
+      "year": "2023",
+      "institution": {
+        "ru": "РГУ нефти и газа имени И. М. Губкина",
+        "en": "Gubkin Russian State University of Oil and Gas"
+      },
+      "detail": {
+        "ru": "Курс «Базы данных и экспертные системы» · Администратор базы данных",
+        "en": "Course in Databases and Expert Systems · Database Administrator"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "label": {
+        "ru": "Frontend и архитектура",
+        "en": "Frontend and architecture"
+      },
+      "items": "React, TypeScript, JavaScript ES6+, Redux, Redux Toolkit, Zustand, React Router, SPA, i18next, Design Systems, Frontend Architecture"
+    },
+    {
+      "label": {
+        "ru": "Данные и формы",
+        "en": "Data and forms"
+      },
+      "items": "TanStack Query, React Hook Form, Yup, REST API, Node.js"
+    },
+    {
+      "label": {
+        "ru": "Качество",
+        "en": "Quality"
+      },
+      "items": "Jest, React Testing Library, Playwright, Unit Testing, E2E Testing, Performance Optimization, Code Review, Refactoring"
+    },
+    {
+      "label": {
+        "ru": "Вёрстка и инструменты",
+        "en": "Layout and tooling"
+      },
+      "items": "HTML5, CSS3, Webpack, Vite, Git, GitLab, CI/CD"
+    }
+  ],
+  "languages": [
+    {
+      "ru": "Русский — родной",
+      "en": "Russian — native"
+    },
+    {
+      "ru": "Английский — B1",
+      "en": "English — B1"
+    }
+  ],
+  "additional": {
+    "ru": "Гражданство и разрешение на работу: Россия · полная занятость · гибридный, офисный или удалённый формат · готов к переезду и командировкам · водительские права категории B",
+    "en": "Russian citizen with work authorization in Russia · full-time · hybrid, on-site or remote · open to relocation and business travel · category B driving licence"
+  }
+}

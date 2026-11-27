@@ -710,42 +710,80 @@ h1,h2,h3,h4,p,figure {
   margin-bottom:30px
 }
 .resume-page {
-  padding:55px 0 80px
+  padding:55px 0 110px
 }
 .resume-head {
   display:flex;
   justify-content:space-between;
   align-items:flex-end;
-  margin-top:55px
+  gap:36px;
+  margin:55px 0 32px
 }
 .resume-head h1 {
-  font-size:64px;
-  margin:16px 0
+  max-width:800px;
+  font-size:clamp(43px,5.5vw,74px);
+  line-height:1.02;
+  letter-spacing:-.05em;
+  margin:15px 0 17px
 }
-.resume-head p:last-child {
-  font-size:22px
+.resume-head p:not(.eyebrow) {
+  font-size:clamp(19px,2vw,25px);
+  font-weight:700;
+  margin-bottom:9px
 }
-.resume-links {
+.resume-head span { color:#626b7a; font-size:16px }
+.resume-head .button { flex:none; min-width:220px }
+.cv-contact-grid {
   display:flex;
-  gap:25px;
-  margin:35px 0 60px
+  flex-wrap:wrap;
+  gap:9px 27px;
+  padding:18px 0 23px;
+  border-top:1px solid #c8cbd1;
+  border-bottom:1px solid #c8cbd1
 }
-.resume-links a {
-  text-decoration:underline;
-  color:#193ec1
+.cv-contact-grid a { color:#193ec1; font-size:15px; font-weight:700 }
+.cv-summary { display:grid; grid-template-columns:minmax(0,1fr) 300px; align-items:center; gap:72px; padding:74px 0 75px }
+.cv-summary-copy { max-width:760px }
+.cv-summary .eyebrow,.cv-section-heading .eyebrow { color:#193ec1 }
+.cv-summary h2 { font-size:clamp(35px,4vw,51px); letter-spacing:-.04em; margin:10px 0 19px }
+.cv-summary-copy>p:last-child { font-size:clamp(18px,2vw,23px); line-height:1.48 }
+.cv-portrait { display:block; width:100%; max-width:300px }
+.cv-portrait img { display:block; width:100%; aspect-ratio:449/613; object-fit:cover }
+.cv-section { border-top:1px solid #b9bdc5; padding:24px 0 62px }
+.cv-section-heading { margin-bottom:38px }
+.cv-section-heading h2 { font-size:clamp(33px,4vw,49px); letter-spacing:-.045em; margin-top:8px }
+.cv-job {
+  display:grid;
+  grid-template-columns:210px minmax(0,1fr);
+  gap:38px;
+  padding:32px 0 37px;
+  border-top:1px solid #d6d6d3
 }
-.resume-page .about,.resume-page .experience {
-  padding:40px 0
-}
-.resume-page .about-layout,.resume-page .experience .container,.resume-page .stack .container {
-  width:100%
-}
-.resume-page .stack {
-  margin-top:30px;
-  padding:50px
-}
-.resume-page .stack .container {
-  margin:0
+.cv-job:first-child { padding-top:0; border-top:0 }
+.cv-job-aside { color:#626b7a; font-size:15px; font-weight:700; padding-top:5px }
+.cv-job-main { max-width:810px }
+.cv-job-main h3 { font-size:28px; letter-spacing:-.035em; margin-bottom:4px }
+.cv-job-role { color:#193ec1; font-weight:800; margin-bottom:17px!important }
+.cv-job-main p,.cv-job-main li { font-size:16px; line-height:1.55 }
+.cv-job-main ul { padding-left:20px; margin:19px 0 }
+.cv-job-main li { padding-left:4px; margin:9px 0 }
+.cv-job-main li::marker { color:#ff782e }
+.cv-job-stack { color:#596274; font-size:14px!important; margin-top:18px }
+.cv-job-stack strong { color:#11141b }
+.cv-bottom-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:80px }
+.cv-detail { padding:0 0 24px; margin-bottom:23px; border-bottom:1px solid #d6d6d3 }
+.cv-detail h3 { font-size:19px; line-height:1.25; margin-bottom:9px }
+.cv-detail p,.cv-extra>p { font-size:16px; line-height:1.5; color:#4d5664 }
+.cv-year { display:block; color:#193ec1; font-size:14px; font-weight:800; margin-bottom:7px }
+.cv-extra { padding-bottom:0 }
+.cv-extra>p { margin-bottom:15px }
+.cv-extra .cv-section-heading { margin-bottom:24px }
+.cv-extra .cv-section-heading h2 { font-size:36px }
+.cv-contact-grid a:hover,.cv-contact-grid a:focus-visible { color:#0c1f70 }
+@media(max-width:900px) {
+  .cv-bottom-grid { gap:40px }
+  .cv-job { grid-template-columns:160px minmax(0,1fr); gap:25px }
+  .cv-summary { grid-template-columns:minmax(0,1fr) 240px; gap:32px }
 }
 @media(max-width:1100px) {
   .container {
@@ -1309,37 +1347,38 @@ h1,h2,h3,h4,p,figure {
     line-height:1.45
   }
   .resume-page {
-    padding:30px 0 60px
+    padding:30px 0 65px
   }
   .resume-head {
     display:block;
-    margin-top:42px
+    margin:40px 0 27px
   }
   .resume-head h1 {
-    font-size:42px
+    font-size:clamp(39px,10vw,52px)
   }
-  .resume-head p:last-child {
-    font-size:17px;
-    margin-bottom:22px
+  .resume-head p:not(.eyebrow) {
+    font-size:19px
   }
-  .resume-links {
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    margin:35px 0
-  }
-  .resume-page .about {
-    padding:15px 0
-  }
-  .resume-page .experience {
-    padding:30px 0
-  }
-  .resume-page .stack {
-    padding:28px 20px
-  }
-  .resume-page .stack .container {
-    width:100%
-  }
+  .resume-head .button { margin-top:24px; min-width:230px }
+  .cv-contact-grid { display:grid; grid-template-columns:1fr; gap:13px; padding:19px 0 }
+  .cv-contact-grid a { overflow-wrap:anywhere }
+  .cv-summary { display:flex; flex-direction:column; align-items:stretch; gap:28px; padding:48px 0 54px }
+  .cv-portrait { max-width:507px }
+  .cv-portrait img { aspect-ratio:507/355 }
+  .cv-section { padding:20px 0 42px }
+  .cv-section-heading { margin-bottom:26px }
+  .cv-job { display:block; padding:25px 0 32px }
+  .cv-job-aside { margin-bottom:15px }
+  .cv-job-main h3 { font-size:24px }
+  .cv-job-main p,.cv-job-main li { font-size:15px }
+  .cv-bottom-grid { display:block }
+  .cv-bottom-grid .cv-section { padding-bottom:35px }
+  .cv-extra .cv-section-heading h2 { font-size:33px }
+}
+@media(min-width:701px) and (max-width:900px) {
+  .resume-head { align-items:flex-start }
+  .resume-head .button { margin-top:10px }
+  .cv-bottom-grid { grid-template-columns:1fr 1fr }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
@@ -1353,28 +1392,11 @@ h1,h2,h3,h4,p,figure {
     display:none!important
   }
   .resume-page {
-    padding:0
+    padding:0;
+    background:white
   }
-  .resume-page .about,.resume-page .experience,.resume-page .stack {
-    break-inside:avoid
-  }
-  .resume-page h1 {
-    font-size:42px
-  }
-  .resume-page .about-layout {
-    display:block
-  }
-  .resume-page .portrait {
-    display:none
-  }
-  .resume-page .stack {
-    background:#fff;
-    color:#11141b;
-    padding:0
-  }
-  .resume-page .stack-row span {
-    color:#11141b
-  }
+  .cv-job,.cv-detail { break-inside:avoid }
+  .cv-section { padding-bottom:25px }
 }
 .case-image picture {
   display:block;
@@ -1416,7 +1438,7 @@ a::after {
 }
 a:hover::after,a:focus-visible::after { width:100% }
 .project-cover::after,.featured-image::after { bottom:0; height:3px; background:#fff }
-.button::after { bottom:0 }
+.button::after { content:none }
 .brand::after { content:none }
 .text-link:hover,.project-title:hover,.contact-links a:hover,.back-link:hover,.footer a:hover,.resume-links a { text-decoration:none }
 
