@@ -1,31 +1,121 @@
-import { ReactElement, useState } from 'react';
-import Header from './components/Header';
-import Main from './components/Main';
-import GlobalStyles from './Glopal.styled';
-import { ThemeProvider } from 'styled-components';
-import { darkTheme, lightTheme } from './Themes/Themes';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import ScrollToTop from './unitls/components/ScrollTop';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { HashRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import emailjs from '@emailjs/browser';
+import { content, l, projects, type Language, type Project } from './content';
 
-function App(): ReactElement {
-  const [theme, setTheme] = useState(darkTheme);
+const base = import.meta.env.BASE_URL;
+const asset = (path: string) => `${base}${path.replace(/^\//, '')}`;
+const pick = (ru: string, en: string, language: Language) => language === 'ru' ? ru : en;
 
-  const toggleTheme = () => {
-    setTheme(theme === lightTheme ? darkTheme : lightTheme);
-  };
-
-  return (
-    <BrowserRouter basename='Bondarenko_Portfolio'>
-      <ThemeProvider theme={theme}>
-        <GlobalStyles />
-        <Header toggleTheme={toggleTheme} />
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Main />} />
-        </Routes>
-      </ThemeProvider>
-    </BrowserRouter>
-  );
+function ScrollReset() {
+  const { pathname, search } = useLocation();
+  useEffect(() => { const section = new URLSearchParams(search).get('section'); if (section && pathname === '/') { requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' })); } else { window.scrollTo({ top: 0, behavior: 'instant' }); } }, [pathname, search]);
+  return null;
 }
 
+function Header({ language, setLanguage }: { language: Language; setLanguage: (value: Language) => void }) {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => { document.body.classList.toggle('menu-open', open); return () => document.body.classList.remove('menu-open'); }, [open]);
+  const nav = content.nav.map((item) => <Link key={item.id} to={`/?section=${item.id}`} onClick={() => setOpen(false)}>{l(item.label, language)}</Link>);
+  return <>
+    <header className="site-header" id="top">
+      <div className="header-inner container">
+        <Link className="brand" to="/" onClick={() => setOpen(false)}><strong>{l(content.name, language)}</strong><span>{l(content.role, language)}</span></Link>
+        <nav className="desktop-nav" aria-label={pick('Основная навигация', 'Main navigation', language)}>{nav}</nav>
+        <div className="header-actions">
+          <div className="language-switch" aria-label={pick('Язык', 'Language', language)}><button type="button" aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>RU</button><span>/</span><button type="button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button></div>
+          <Link className="resume-header" to="/resume">{pick('Резюме', 'Résumé', language)}</Link>
+          <button className={`menu-button ${open ? 'is-open' : ''}`} type="button" aria-label={open ? pick('Закрыть меню', 'Close menu', language) : pick('Открыть меню', 'Open menu', language)} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}><span /><span /></button>
+        </div>
+      </div>
+    </header>
+    <div className={`mobile-menu ${open ? 'is-open' : ''}`} id="mobile-menu" aria-hidden={!open}>
+      <nav aria-label={pick('Мобильная навигация', 'Mobile navigation', language)}>{nav}<Link to="/resume" onClick={() => setOpen(false)}>{pick('Открыть резюме', 'Open résumé', language)}</Link></nav>
+      <Link to="/?section=contacts" className="button button-orange" onClick={() => setOpen(false)}>{pick('Обсудить задачу', 'Discuss a project', language)} <span aria-hidden="true">↗</span></Link>
+      <div className="mobile-menu-links"><a href="https://t.me/frontendeeer" target="_blank" rel="noopener noreferrer">@frontendeeer</a><a href="mailto:bond.code@yandex.ru">bond.code@yandex.ru</a></div>
+    </div>
+  </>;
+}
+
+function Arrow({ diagonal = true }: { diagonal?: boolean }) { return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '↓'}</span>; }
+
+function Hero({ language }: { language: Language }) {
+  return <section className="hero" aria-labelledby="hero-heading"><div className="container hero-container">
+    <div className="hero-content"><p className="hero-eyebrow">{l(content.hero.eyebrow, language)}</p><h1 id="hero-heading">{l(content.hero.title, language)}</h1><p className="hero-description">{l(content.hero.description, language)}</p><div className="hero-actions"><Link className="button button-orange" to="/?section=contacts">{pick('Обсудить задачу', 'Discuss a project', language)} <Arrow /></Link><Link className="text-link" to="/?section=works">{pick('Смотреть работы', 'Explore work', language)} <Arrow diagonal={false} /></Link></div></div>
+    <figure className="hero-visual"><picture><source media="(max-width: 700px)" srcSet={asset('/design/02-01.jpeg')} /><img src={asset('/design/01-01.jpeg')} alt={pick('Коллекция виниловых обложек проектов', 'Vinyl sleeves representing the project collection', language)} fetchPriority="high" /></picture><figcaption>Advolatum&nbsp; / &nbsp;{pick('Интернет-магазин', 'Online store', language)}</figcaption></figure>
+    <div className="hero-footer"><span>{l(content.hero.location, language)}</span><span>{pick('Коллекция из 5 работ', 'Collection of 5 projects', language)}</span></div>
+  </div></section>;
+}
+
+function Works({ language }: { language: Language }) {
+  const featured = projects[0];
+  return <section className="works light-section" id="works" aria-labelledby="works-title"><div className="container"><div className="section-heading"><h2 id="works-title">{pick('Работы', 'Work', language)}</h2><span>05</span></div>
+    <article className="featured-project"><Link className="featured-image" to={`/case/${featured.slug}`} aria-label={`${pick('Смотреть кейс', 'View case', language)} ${featured.title}`}><img src={asset(featured.cover)} alt="Advolatum — главная страница магазина" loading="lazy" /></Link><div className="featured-info"><p className="eyebrow">{l(featured.category, language)}</p><h3>{featured.title}</h3><p>{l(featured.description, language)}</p><Link className="button button-white" to={`/case/${featured.slug}`}>{pick('Смотреть кейс', 'View case', language)} <Arrow /></Link></div></article>
+    <div className="project-grid">{projects.slice(1).map((project) => <article className="project-card" key={project.slug}><Link className="project-cover" to={`/case/${project.slug}`} style={{ backgroundColor: project.accent }} aria-label={`${pick('Смотреть кейс', 'View case', language)} ${project.title}`}><img src={asset(project.cover)} alt={`${project.title} — ${l(project.summary, language)}`} loading="lazy" /></Link><Link className="project-title" to={`/case/${project.slug}`}><h3>{project.title}</h3><Arrow /></Link><p>{l(project.summary, language)}</p><small>{l(project.description, language)}</small></article>)}</div>
+  </div></section>;
+}
+
+function About({ language }: { language: Language }) {
+  return <section className="about light-section" id="about" aria-labelledby="about-title"><div className="container about-layout"><picture className="portrait"><source media="(max-width: 700px)" srcSet={asset('/design/02-07.jpeg')} /><img src={asset('/design/01-07.jpeg')} alt={pick('Портрет Ивана Бондаренко', 'Portrait of Ivan Bondarenko', language)} loading="lazy" /></picture><div className="about-copy"><p className="eyebrow">{l(content.about.eyebrow, language)}</p><h2 id="about-title">{l(content.name, language)}</h2><p className="about-lead">{l(content.about.first, language)}</p><p>{l(content.about.second, language)}</p></div></div></section>;
+}
+
+function Experience({ language }: { language: Language }) {
+  return <section className="experience light-section" id="experience" aria-labelledby="experience-title"><div className="container"><h2 id="experience-title">{pick('Коммерческий опыт', 'Commercial experience', language)}</h2><div className="experience-list">{content.experience.map((item) => <article className="experience-row" key={item.company.ru}><p className="experience-date">{l(item.date, language)}</p><div><h3>{l(item.company, language)}</h3><p>{l(item.text, language)}</p></div><strong>{l(item.role, language)}</strong></article>)}</div><Link className="button button-dark" to="/resume">{pick('Открыть резюме', 'Open résumé', language)} <Arrow /></Link></div></section>;
+}
+
+function Stack({ language }: { language: Language }) {
+  return <section className="stack" id="stack" aria-labelledby="stack-title"><div className="container"><h2 id="stack-title">{pick('Стек', 'Stack', language)}</h2><div>{content.stack.map((item) => <div className="stack-row" key={item.label.ru}><strong>{l(item.label, language)}</strong><span>{language === 'en' && 'valueEn' in item ? item.valueEn : item.value}</span></div>)}</div></div></section>;
+}
+
+type Status = 'idle' | 'sending' | 'success' | 'error';
+function ContactForm({ language }: { language: Language }) {
+  const [values, setValues] = useState({ from_name: '', email: '', message: '' });
+  const [touched, setTouched] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
+  const emailError = touched && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim());
+  const nameError = touched && !values.from_name.trim();
+  const messageError = touched && !values.message.trim();
+  const change = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setValues({ ...values, [event.target.name]: event.target.value });
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setTouched(true);
+    if (!values.from_name.trim() || !values.message.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) return;
+    setStatus('sending');
+    try {
+      await emailjs.send('service_ontefvr', 'template_mcfwvdk', values, { publicKey: 'QzCyi7W2RYNvOoqnW' });
+      setStatus('success'); setValues({ from_name: '', email: '', message: '' }); setTouched(false);
+    } catch { setStatus('error'); }
+  }
+  return <div className="contact-card" aria-live="polite"><h3>{pick('Написать Ивану', 'Write to Ivan', language)}</h3>{status === 'success' ? <div className="form-success"><span className="check-icon" aria-hidden="true">✓</span><h4>{pick('Сообщение отправлено', 'Message sent', language)}</h4><p>{pick('Спасибо! Отвечу на почту, которую вы указали.', 'Thank you! I’ll reply to the email address you provided.', language)}</p><button className="button button-dark" type="button" onClick={() => setStatus('idle')}>{pick('Написать ещё', 'Write again', language)} <Arrow /></button></div> : <form onSubmit={submit} noValidate>
+    <label htmlFor="contact-name">{pick('Как к вам обращаться', 'Your name', language)}</label><input id="contact-name" name="from_name" type="text" autoComplete="name" value={values.from_name} onChange={change} aria-invalid={nameError} aria-describedby={nameError ? 'name-error' : undefined} placeholder={pick('Ваше имя', 'Your name', language)} disabled={status === 'sending'} />{nameError && <span className="field-error" id="name-error">{pick('Укажите ваше имя.', 'Please enter your name.', language)}</span>}
+    <label htmlFor="contact-email">{pick('Электронная почта', 'Email address', language)}</label><input id="contact-email" name="email" type="email" autoComplete="email" value={values.email} onChange={change} aria-invalid={emailError} aria-describedby={emailError ? 'email-error' : undefined} placeholder="name@example.com" disabled={status === 'sending'} />{emailError && <span className="field-error" id="email-error">{pick('Укажите полный адрес почты.', 'Enter a complete email address.', language)}</span>}
+    <label htmlFor="contact-message">{pick('Что нужно сделать?', 'What do you need?', language)}</label><textarea id="contact-message" name="message" value={values.message} onChange={change} aria-invalid={messageError} aria-describedby={messageError ? 'message-error' : undefined} placeholder={pick('Пара слов о проекте', 'A few words about your project', language)} disabled={status === 'sending'} />{messageError && <span className="field-error" id="message-error">{pick('Опишите задачу.', 'Please describe your project.', language)}</span>}
+    {status === 'error' && <p className="form-error" role="alert">{pick('Не удалось отправить сообщение. Попробуйте ещё раз.', 'The message could not be sent. Please try again.', language)}</p>}
+    <button className="button button-dark submit-button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? pick('Отправляем…', 'Sending…', language) : pick('Отправить сообщение', 'Send message', language)}{status !== 'sending' && <Arrow />}</button>
+  </form>}</div>;
+}
+
+function Contacts({ language }: { language: Language }) {
+  return <section className="contacts" id="contacts" aria-labelledby="contacts-title"><div className="container contacts-layout"><div className="contacts-copy"><p className="eyebrow">{pick('КОНТАКТЫ', 'CONTACT', language)}</p><h2 id="contacts-title">{pick('Расскажите о задаче.', 'Tell me about your project.', language)}</h2><p>{pick('Можно прислать макет, ссылку на сайт или описать идею своими словами.', 'Send a design, a website link, or describe your idea in your own words.', language)}</p><div className="contact-links"><a href="https://t.me/frontendeeer" target="_blank" rel="noopener noreferrer">Telegram&nbsp; / &nbsp;@frontendeeer <Arrow /></a><a href="mailto:bond.code@yandex.ru">{pick('Почта', 'Email', language)}&nbsp; / &nbsp;bond.code@yandex.ru <Arrow /></a><a href="https://github.com/Bond-Ivan" target="_blank" rel="noopener noreferrer">GitHub&nbsp; / &nbsp;Bond-Ivan <Arrow /></a></div></div><ContactForm language={language} /></div><footer className="container footer"><span>{l(content.name, language)}</span><Link to="/">{pick('Наверх', 'Back to top', language)} ↑</Link></footer></section>;
+}
+
+function Home({ language }: { language: Language }) { return <main><Hero language={language} /><Works language={language} /><About language={language} /><Experience language={language} /><Stack language={language} /><Contacts language={language} /></main>; }
+
+function Case({ language }: { language: Language }) {
+  const { slug } = useParams(); const project: Project | undefined = projects.find((item) => item.slug === slug);
+  if (!project) return <main className="light-section missing"><div className="container"><h1>{pick('Кейс не найден', 'Case not found', language)}</h1><Link to="/">{pick('Все работы', 'All work', language)}</Link></div></main>;
+  return <main className="case-page light-section"><div className="container"><Link className="back-link" to="/?section=works">{pick('Все работы', 'All work', language)}</Link><p className="eyebrow case-eyebrow">{l(project.category, language)}</p><h1>{project.title}</h1><div className="case-image"><picture>{project.slug === 'advolatum' && <source media="(max-width: 700px)" srcSet={asset('/design/05-01.jpeg')} />}<img src={asset(project.image)} alt={`${project.title} — ${l(project.summary, language)}`} /></picture></div><div className="case-details"><div><h2>{pick('Задача', 'Task', language)}</h2><p>{l(project.task, language)}</p></div><div><h2>{pick('Моя работа', 'My work', language)}</h2><p>{l(project.work, language)}</p></div><div><h2>{pick('Результат', 'Result', language)}</h2><p>{l(project.result, language)}</p></div></div><a className="button button-dark" href={project.url} target="_blank" rel="noopener noreferrer">{pick('Открыть сайт', 'Visit website', language)} <Arrow /></a></div></main>;
+}
+
+function Resume({ language }: { language: Language }) {
+  return <main className="resume-page light-section"><div className="container"><Link className="back-link" to="/">{pick('На главную', 'Home', language)}</Link><div className="resume-head"><div><p className="eyebrow">{pick('РЕЗЮМЕ', 'RÉSUMÉ', language)}</p><h1>{l(content.name, language)}</h1><p>{l(content.role, language)} · React + TypeScript</p></div><button type="button" className="button button-dark" onClick={() => window.print()}>{pick('Сохранить PDF', 'Save as PDF', language)} <Arrow /></button></div><div className="resume-links"><a href="mailto:bond.code@yandex.ru">bond.code@yandex.ru</a><a href="https://t.me/frontendeeer" target="_blank" rel="noopener noreferrer">@frontendeeer</a><a href="https://github.com/Bond-Ivan" target="_blank" rel="noopener noreferrer">GitHub</a></div><About language={language} /><Experience language={language} /><Stack language={language} /></div></main>;
+}
+
+function App() {
+  const [language, setLanguageState] = useState<Language>(() => localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'ru');
+  const setLanguage = (value: Language) => { setLanguageState(value); localStorage.setItem('portfolio-language', value); };
+  useEffect(() => { document.documentElement.lang = language; document.title = language === 'ru' ? 'Иван Бондаренко — фронтенд-разработчик' : 'Ivan Bondarenko — Frontend Developer'; }, [language]);
+  return <HashRouter><ScrollReset /><Header language={language} setLanguage={setLanguage} /><Routes><Route path="/" element={<Home language={language} />} /><Route path="/case/:slug" element={<Case language={language} />} /><Route path="/resume" element={<Resume language={language} />} /><Route path="*" element={<Home language={language} />} /></Routes></HashRouter>;
+}
 export default App;
