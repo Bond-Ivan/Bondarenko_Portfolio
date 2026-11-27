@@ -290,15 +290,19 @@ h1,h2,h3,h4,p,figure {
   margin-bottom:64px
 }
 .featured-image {
-  overflow:hidden
+  overflow:hidden;
+  background:#0a0d16
 }
 .featured-image img {
   width:100%;
   height:100%;
-  object-fit:cover;
+  object-fit:contain;
   transition:transform .5s
 }
-.featured-image:hover img,.project-cover:hover img {
+.featured-image:hover img {
+  transform:scale(1.01)
+}
+.project-cover:hover img {
   transform:scale(1.045)
 }
 .featured-info {
@@ -345,7 +349,7 @@ h1,h2,h3,h4,p,figure {
 .project-cover img {
   width:78%;
   height:86%;
-  object-fit:fill;
+  object-fit:contain;
   transition:transform .5s
 }
 .project-title {
@@ -1377,19 +1381,19 @@ h1,h2,h3,h4,p,figure {
 }
 
 /* The artwork keeps the same proportions as the approved SVG at every width. */
-@media (max-width:1100px) and (min-width:781px) {
-  .featured-info { padding:20px }
+@media (max-width:1100px) and (min-width:701px) {
+  .featured-project { display:block; min-height:0 }
+  .featured-image { display:block; aspect-ratio:891/529 }
+  .featured-info { min-height:0; padding:32px }
   .featured-info h3 { font-size:40px; margin-top:10px }
   .featured-info>p:not(.eyebrow) { font-size:18px; margin-top:7px }
+  .featured-info .button { margin-top:28px }
 }
 @media (max-width:780px) and (min-width:701px) {
-  .featured-project { display:block; height:auto; aspect-ratio:auto }
-  .featured-image { display:block; aspect-ratio:891/529 }
-  .featured-info { min-height:220px; padding:24px }
   .project-cover { height:auto }
 }
 @media (max-width:700px) {
-  .featured-image img { height:85%; object-fit:fill }
+  .featured-image img { height:85%; object-fit:contain }
   .project-cover { height:auto; aspect-ratio:350/200 }
   .project-cover img { height:77% }
   .case-image--framed { padding:12px }
