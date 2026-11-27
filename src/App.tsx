@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { HashRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { content, l, projects, type Language, type Project } from './content';
@@ -6,12 +6,6 @@ import { content, l, projects, type Language, type Project } from './content';
 const base = import.meta.env.BASE_URL;
 const asset = (path: string) => `${base}${path.replace(/^\//, '')}`;
 const pick = (ru: string, en: string, language: Language) => language === 'ru' ? ru : en;
-
-function ScrollReset() {
-  const { pathname, search } = useLocation();
-  useEffect(() => { const section = new URLSearchParams(search).get('section'); if (section && pathname === '/') { requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' })); } else { window.scrollTo({ top: 0, behavior: 'instant' }); } }, [pathname, search]);
-  return null;
-}
 
 function Header({ language, setLanguage }: { language: Language; setLanguage: (value: Language) => void }) {
   const [open, setOpen] = useState(false);
@@ -105,17 +99,62 @@ function Home({ language }: { language: Language }) { return <main><Hero languag
 function Case({ language }: { language: Language }) {
   const { slug } = useParams(); const project: Project | undefined = projects.find((item) => item.slug === slug);
   if (!project) return <main className="light-section missing"><div className="container"><h1>{pick('Кейс не найден', 'Case not found', language)}</h1><Link to="/">{pick('Все работы', 'All work', language)}</Link></div></main>;
-  return <main className="case-page light-section"><div className="container"><Link className="back-link" to="/?section=works">{pick('Все работы', 'All work', language)}</Link><p className="eyebrow case-eyebrow">{l(project.category, language)}</p><h1>{project.title}</h1><div className="case-image"><picture>{project.slug === 'advolatum' && <source media="(max-width: 700px)" srcSet={asset('/design/05-01.jpeg')} />}<img src={asset(project.image)} alt={`${project.title} — ${l(project.summary, language)}`} /></picture></div><div className="case-details"><div><h2>{pick('Задача', 'Task', language)}</h2><p>{l(project.task, language)}</p></div><div><h2>{pick('Моя работа', 'My work', language)}</h2><p>{l(project.work, language)}</p></div><div><h2>{pick('Результат', 'Result', language)}</h2><p>{l(project.result, language)}</p></div></div><a className="button button-dark" href={project.url} target="_blank" rel="noopener noreferrer">{pick('Открыть сайт', 'Visit website', language)} <Arrow /></a></div></main>;
+  return <main className="case-page light-section"><div className="container"><Link className="back-link" to="/?section=works">{pick('Все работы', 'All work', language)}</Link><p className="eyebrow case-eyebrow">{l(project.category, language)}</p><h1>{project.title}</h1><div className={`case-image ${project.slug === 'advolatum' ? '' : 'case-image--framed'}`} style={project.slug === 'advolatum' ? undefined : { backgroundColor: project.accent }}><picture>{project.slug === 'advolatum' && <source media="(max-width: 700px)" srcSet={asset('/design/05-01.jpeg')} />}<img src={asset(project.image)} alt={`${project.title} — ${l(project.summary, language)}`} /></picture></div><div className="case-details"><div><h2>{pick('Задача', 'Task', language)}</h2><p>{l(project.task, language)}</p></div><div><h2>{pick('Моя работа', 'My work', language)}</h2><p>{l(project.work, language)}</p></div><div><h2>{pick('Результат', 'Result', language)}</h2><p>{l(project.result, language)}</p></div></div><a className="button button-dark" href={project.url} target="_blank" rel="noopener noreferrer">{pick('Открыть сайт', 'Visit website', language)} <Arrow /></a></div></main>;
 }
 
 function Resume({ language }: { language: Language }) {
   return <main className="resume-page light-section"><div className="container"><Link className="back-link" to="/">{pick('На главную', 'Home', language)}</Link><div className="resume-head"><div><p className="eyebrow">{pick('РЕЗЮМЕ', 'RÉSUMÉ', language)}</p><h1>{l(content.name, language)}</h1><p>{l(content.role, language)} · React + TypeScript</p></div><button type="button" className="button button-dark" onClick={() => window.print()}>{pick('Сохранить PDF', 'Save as PDF', language)} <Arrow /></button></div><div className="resume-links"><a href="mailto:bond.code@yandex.ru">bond.code@yandex.ru</a><a href="https://t.me/frontendeeer" target="_blank" rel="noopener noreferrer">@frontendeeer</a><a href="https://github.com/Bond-Ivan" target="_blank" rel="noopener noreferrer">GitHub</a></div><About language={language} /><Experience language={language} /><Stack language={language} /></div></main>;
 }
 
+function AnimatedRoutes({ language }: { language: Language }) {
+  const location = useLocation();
+  const [shown, setShown] = useState(location);
+  const [phase, setPhase] = useState<'idle' | 'leaving' | 'entering'>('idle');
+  const previousPath = useRef(shown.pathname);
+
+  useEffect(() => {
+    if (location.pathname === shown.pathname) {
+      setPhase((current) => current === 'leaving' ? 'idle' : current);
+      if (location.search !== shown.search) setShown(location);
+      return;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPhase('idle');
+      setShown(location);
+      return;
+    }
+    setPhase('leaving');
+    const timer = window.setTimeout(() => {
+      setShown(location);
+      setPhase('entering');
+      requestAnimationFrame(() => requestAnimationFrame(() => setPhase('idle')));
+    }, 240);
+    return () => window.clearTimeout(timer);
+  }, [location, shown.pathname, shown.search]);
+
+  useLayoutEffect(() => {
+    const section = new URLSearchParams(shown.search).get('section');
+    const behavior = previousPath.current === shown.pathname ? 'smooth' : 'instant';
+    if (shown.pathname === '/' && section) {
+      requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView({ behavior }));
+    } else {
+      window.scrollTo({ top: 0, behavior });
+    }
+    previousPath.current = shown.pathname;
+  }, [shown.pathname, shown.search]);
+
+  return <div className={`route-stage route-stage--${phase}`}><Routes location={shown}>
+    <Route path="/" element={<Home language={language} />} />
+    <Route path="/case/:slug" element={<Case language={language} />} />
+    <Route path="/resume" element={<Resume language={language} />} />
+    <Route path="*" element={<Home language={language} />} />
+  </Routes></div>;
+}
+
 function App() {
   const [language, setLanguageState] = useState<Language>(() => localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'ru');
   const setLanguage = (value: Language) => { setLanguageState(value); localStorage.setItem('portfolio-language', value); };
   useEffect(() => { document.documentElement.lang = language; document.title = language === 'ru' ? 'Иван Бондаренко — фронтенд-разработчик' : 'Ivan Bondarenko — Frontend Developer'; }, [language]);
-  return <HashRouter><ScrollReset /><Header language={language} setLanguage={setLanguage} /><Routes><Route path="/" element={<Home language={language} />} /><Route path="/case/:slug" element={<Case language={language} />} /><Route path="/resume" element={<Resume language={language} />} /><Route path="*" element={<Home language={language} />} /></Routes></HashRouter>;
+  return <HashRouter><Header language={language} setLanguage={setLanguage} /><AnimatedRoutes language={language} /></HashRouter>;
 }
 export default App;
