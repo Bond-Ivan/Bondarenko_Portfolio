@@ -21,4 +21,4 @@ npm run build
 
 The Vite base path is `/Bondarenko_Portfolio/`. `npm run deploy` builds the site and publishes `dist` to the `gh-pages` branch. GitHub Pages should use that branch and its root directory. Client-side routes use URL hashes to work on GitHub Pages without server rewrites.
 
-The contact form keeps the existing EmailJS service, template and public key. The recipient is configured in the EmailJS template, as in the previous version.
+The contact form posts to the configured Formspree endpoint. Its recipient is managed in Formspree; on a failed request, the form keeps the message and offers a prefilled email link.

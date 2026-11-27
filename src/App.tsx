@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { HashRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import emailjs from '@emailjs/browser';
 import { content, l, projects, type Language, type Project } from './content';
 
 const base = import.meta.env.BASE_URL;
 const asset = (path: string) => `${base}${path.replace(/^\//, '')}`;
 const pick = (ru: string, en: string, language: Language) => language === 'ru' ? ru : en;
 const contactEmail = 'bond.front@gmail.com';
+const formEndpoint = 'https://formspree.io/f/mjywdkqe';
 
 function Header({ language, setLanguage }: { language: Language; setLanguage: (value: Language) => void }) {
   const [open, setOpen] = useState(false);
@@ -80,15 +80,20 @@ function ContactForm({ language }: { language: Language }) {
     if (!values.from_name.trim() || !values.message.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) return;
     setStatus('sending');
     try {
-      await emailjs.send('service_ontefvr', 'template_mcfwvdk', values, { publicKey: 'QzCyi7W2RYNvOoqnW' });
+      const response = await fetch(formEndpoint, {
+        method: 'POST',
+        body: new FormData(event.currentTarget),
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) throw new Error(`Formspree returned ${response.status}: ${await response.text()}`);
       setStatus('success'); setValues({ from_name: '', email: '', message: '' }); setTouched(false);
     } catch (error) {
-      const response = error as { status?: number; text?: string };
-      console.error('EmailJS send failed', response.status, response.text);
+      console.error('Formspree send failed', error);
       setStatus('error');
     }
   }
-  return <div className="contact-card" aria-live="polite"><h3>{pick('Написать Ивану', 'Write to Ivan', language)}</h3>{status === 'success' ? <div className="form-success"><span className="check-icon" aria-hidden="true">✓</span><h4>{pick('Сообщение отправлено', 'Message sent', language)}</h4><p>{pick('Спасибо! Отвечу на почту, которую вы указали.', 'Thank you! I’ll reply to the email address you provided.', language)}</p><button className="button button-dark" type="button" onClick={() => setStatus('idle')}>{pick('Написать ещё', 'Write again', language)} <Arrow /></button></div> : <form onSubmit={submit} noValidate>
+  return <div className="contact-card" aria-live="polite"><h3>{pick('Написать Ивану', 'Write to Ivan', language)}</h3>{status === 'success' ? <div className="form-success"><span className="check-icon" aria-hidden="true">✓</span><h4>{pick('Сообщение отправлено', 'Message sent', language)}</h4><p>{pick('Спасибо! Отвечу на почту, которую вы указали.', 'Thank you! I’ll reply to the email address you provided.', language)}</p><button className="button button-dark" type="button" onClick={() => setStatus('idle')}>{pick('Написать ещё', 'Write again', language)} <Arrow /></button></div> : <form action={formEndpoint} method="POST" onSubmit={submit} noValidate>
+    <input type="hidden" name="_subject" value={pick('Заявка с сайта-портфолио', 'Portfolio inquiry', language)} />
     <label htmlFor="contact-name">{pick('Как к вам обращаться', 'Your name', language)}</label><input id="contact-name" name="from_name" type="text" autoComplete="name" value={values.from_name} onChange={change} aria-invalid={nameError} aria-describedby={nameError ? 'name-error' : undefined} placeholder={pick('Ваше имя', 'Your name', language)} disabled={status === 'sending'} />{nameError && <span className="field-error" id="name-error">{pick('Укажите ваше имя.', 'Please enter your name.', language)}</span>}
     <label htmlFor="contact-email">{pick('Электронная почта', 'Email address', language)}</label><input id="contact-email" name="email" type="email" autoComplete="email" value={values.email} onChange={change} aria-invalid={emailError} aria-describedby={emailError ? 'email-error' : undefined} placeholder="name@example.com" disabled={status === 'sending'} />{emailError && <span className="field-error" id="email-error">{pick('Укажите полный адрес почты.', 'Enter a complete email address.', language)}</span>}
     <label htmlFor="contact-message">{pick('Что нужно сделать?', 'What do you need?', language)}</label><textarea id="contact-message" name="message" value={values.message} onChange={change} aria-invalid={messageError} aria-describedby={messageError ? 'message-error' : undefined} placeholder={pick('Пара слов о проекте', 'A few words about your project', language)} disabled={status === 'sending'} />{messageError && <span className="field-error" id="message-error">{pick('Опишите задачу.', 'Please describe your project.', language)}</span>}
