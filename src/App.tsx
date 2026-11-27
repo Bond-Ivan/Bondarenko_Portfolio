@@ -6,6 +6,7 @@ import { content, l, projects, type Language, type Project } from './content';
 const base = import.meta.env.BASE_URL;
 const asset = (path: string) => `${base}${path.replace(/^\//, '')}`;
 const pick = (ru: string, en: string, language: Language) => language === 'ru' ? ru : en;
+const contactEmail = 'bond.front@gmail.com';
 
 function Header({ language, setLanguage }: { language: Language; setLanguage: (value: Language) => void }) {
   const [open, setOpen] = useState(false);
@@ -28,7 +29,7 @@ function Header({ language, setLanguage }: { language: Language; setLanguage: (v
     <div className={`mobile-menu ${open ? 'is-open' : ''}`} id="mobile-menu" aria-hidden={!open}>
       <nav aria-label={pick('Мобильная навигация', 'Mobile navigation', language)}>{nav}<Link to="/resume" onClick={() => setOpen(false)}>{pick('Открыть резюме', 'Open résumé', language)}</Link></nav>
       <Link to="/?section=contacts" className="button button-orange" onClick={() => setOpen(false)}>{pick('Обсудить задачу', 'Discuss a project', language)} <span aria-hidden="true">↗</span></Link>
-      <div className="mobile-menu-links"><a href="https://t.me/frontendeeer" target="_blank" rel="noopener noreferrer">@frontendeeer</a><a href="mailto:bond.code@yandex.ru">bond.code@yandex.ru</a></div>
+      <div className="mobile-menu-links"><a href="https://t.me/frontendeeer" target="_blank" rel="noopener noreferrer">@frontendeeer</a><a href={`mailto:${contactEmail}`}>{contactEmail}</a></div>
     </div>
   </>;
 }
@@ -80,7 +81,7 @@ function ContactForm({ language }: { language: Language }) {
     try {
       await emailjs.send('service_ontefvr', 'template_mcfwvdk', values, { publicKey: 'QzCyi7W2RYNvOoqnW' });
       setStatus('success'); setValues({ from_name: '', email: '', message: '' }); setTouched(false);
-    } catch { setStatus('error'); }
+    } catch (error) { console.error('EmailJS send failed', error); setStatus('error'); }
   }
   return <div className="contact-card" aria-live="polite"><h3>{pick('Написать Ивану', 'Write to Ivan', language)}</h3>{status === 'success' ? <div className="form-success"><span className="check-icon" aria-hidden="true">✓</span><h4>{pick('Сообщение отправлено', 'Message sent', language)}</h4><p>{pick('Спасибо! Отвечу на почту, которую вы указали.', 'Thank you! I’ll reply to the email address you provided.', language)}</p><button className="button button-dark" type="button" onClick={() => setStatus('idle')}>{pick('Написать ещё', 'Write again', language)} <Arrow /></button></div> : <form onSubmit={submit} noValidate>
     <label htmlFor="contact-name">{pick('Как к вам обращаться', 'Your name', language)}</label><input id="contact-name" name="from_name" type="text" autoComplete="name" value={values.from_name} onChange={change} aria-invalid={nameError} aria-describedby={nameError ? 'name-error' : undefined} placeholder={pick('Ваше имя', 'Your name', language)} disabled={status === 'sending'} />{nameError && <span className="field-error" id="name-error">{pick('Укажите ваше имя.', 'Please enter your name.', language)}</span>}
@@ -92,7 +93,7 @@ function ContactForm({ language }: { language: Language }) {
 }
 
 function Contacts({ language }: { language: Language }) {
-  return <section className="contacts" id="contacts" aria-labelledby="contacts-title"><div className="container contacts-layout"><div className="contacts-copy"><p className="eyebrow">{pick('КОНТАКТЫ', 'CONTACT', language)}</p><h2 id="contacts-title">{pick('Расскажите о задаче.', 'Tell me about your project.', language)}</h2><p>{pick('Можно прислать макет, ссылку на сайт или описать идею своими словами.', 'Send a design, a website link, or describe your idea in your own words.', language)}</p><div className="contact-links"><a href="https://t.me/frontendeeer" target="_blank" rel="noopener noreferrer">Telegram&nbsp; / &nbsp;@frontendeeer <Arrow /></a><a href="mailto:bond.code@yandex.ru">{pick('Почта', 'Email', language)}&nbsp; / &nbsp;bond.code@yandex.ru <Arrow /></a><a href="https://github.com/Bond-Ivan" target="_blank" rel="noopener noreferrer">GitHub&nbsp; / &nbsp;Bond-Ivan <Arrow /></a></div></div><ContactForm language={language} /></div><footer className="container footer"><span>{l(content.name, language)}</span><Link to="/">{pick('Наверх', 'Back to top', language)} ↑</Link></footer></section>;
+  return <section className="contacts" id="contacts" aria-labelledby="contacts-title"><div className="container contacts-layout"><div className="contacts-copy"><p className="eyebrow">{pick('КОНТАКТЫ', 'CONTACT', language)}</p><h2 id="contacts-title">{pick('Расскажите о задаче.', 'Tell me about your project.', language)}</h2><p>{pick('Можно прислать макет, ссылку на сайт или описать идею своими словами.', 'Send a design, a website link, or describe your idea in your own words.', language)}</p><div className="contact-links"><a href="https://t.me/frontendeeer" target="_blank" rel="noopener noreferrer">Telegram&nbsp; / &nbsp;@frontendeeer <Arrow /></a><a href={`mailto:${contactEmail}`}>{pick('Почта', 'Email', language)}&nbsp; / &nbsp;{contactEmail} <Arrow /></a><a href="https://github.com/Bond-Ivan" target="_blank" rel="noopener noreferrer">GitHub&nbsp; / &nbsp;Bond-Ivan <Arrow /></a></div></div><ContactForm language={language} /></div><footer className="container footer"><span>{l(content.name, language)}</span><Link to="/">{pick('Наверх', 'Back to top', language)} ↑</Link></footer></section>;
 }
 
 function Home({ language }: { language: Language }) { return <main><Hero language={language} /><Works language={language} /><About language={language} /><Experience language={language} /><Stack language={language} /><Contacts language={language} /></main>; }
@@ -104,7 +105,7 @@ function Case({ language }: { language: Language }) {
 }
 
 function Resume({ language }: { language: Language }) {
-  return <main className="resume-page light-section"><div className="container"><Link className="back-link" to="/">{pick('На главную', 'Home', language)}</Link><div className="resume-head"><div><p className="eyebrow">{pick('РЕЗЮМЕ', 'RÉSUMÉ', language)}</p><h1>{l(content.name, language)}</h1><p>{l(content.role, language)} · React + TypeScript</p></div><button type="button" className="button button-dark" onClick={() => window.print()}>{pick('Сохранить PDF', 'Save as PDF', language)} <Arrow /></button></div><div className="resume-links"><a href="mailto:bond.code@yandex.ru">bond.code@yandex.ru</a><a href="https://t.me/frontendeeer" target="_blank" rel="noopener noreferrer">@frontendeeer</a><a href="https://github.com/Bond-Ivan" target="_blank" rel="noopener noreferrer">GitHub</a></div><About language={language} /><Experience language={language} /><Stack language={language} /></div></main>;
+  return <main className="resume-page light-section"><div className="container"><Link className="back-link" to="/">{pick('На главную', 'Home', language)}</Link><div className="resume-head"><div><p className="eyebrow">{pick('РЕЗЮМЕ', 'RÉSUMÉ', language)}</p><h1>{l(content.name, language)}</h1><p>{l(content.role, language)} · React + TypeScript</p></div><button type="button" className="button button-dark" onClick={() => window.print()}>{pick('Сохранить PDF', 'Save as PDF', language)} <Arrow /></button></div><div className="resume-links"><a href={`mailto:${contactEmail}`}>{contactEmail}</a><a href="https://t.me/frontendeeer" target="_blank" rel="noopener noreferrer">@frontendeeer</a><a href="https://github.com/Bond-Ivan" target="_blank" rel="noopener noreferrer">GitHub</a></div><About language={language} /><Experience language={language} /><Stack language={language} /></div></main>;
 }
 
 function AnimatedRoutes({ language }: { language: Language }) {

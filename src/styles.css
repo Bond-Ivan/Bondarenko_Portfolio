@@ -863,9 +863,9 @@ h1,h2,h3,h4,p,figure {
     flex-direction:column
   }
   .mobile-menu nav a {
-    font-size:34px;
-    line-height:1.15;
-    padding:16px 0;
+    font-size:26px;
+    line-height:1.2;
+    padding:14px 0;
     border-bottom:1px solid #344051
   }
   .mobile-menu nav a:hover {
@@ -1415,6 +1415,7 @@ a::after {
 a:hover::after,a:focus-visible::after { width:100% }
 .project-cover::after,.featured-image::after { bottom:0; height:3px; background:#fff }
 .button::after { bottom:0 }
+.brand::after { content:none }
 .text-link:hover,.project-title:hover,.contact-links a:hover,.back-link:hover,.footer a:hover,.resume-links a { text-decoration:none }
 
 @media (max-width:360px) {
