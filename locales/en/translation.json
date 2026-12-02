@@ -43,8 +43,8 @@
             "title": "Cripto-Project"
         },
         "secondItem": {
-            "description": "Modern trading platform with smart trades and bots",
-            "title": "Capioco"
+            "title": "INK & WOK",
+            "description": "A multilingual restaurant website combining modern Chinese aesthetics with an interactive menu, shopping cart, multi-step checkout, and table reservation flows."
         },
         "thirdItem": {
             "description": "Informative website with santa - party invitation",
@@ -61,7 +61,7 @@
                 "description": "FOIL Network website - identity verification technology in the field of cryptocurrencies. This project was implemented using development tools such as HTML, SCSS preprocessor, JavaScript. The Gulp project builder was used. The project is made in colorful colors and tones that go well with the content on the site. It looks modern and is certainly pleasing to the eye."
             },
             "secondItem": {
-                "description": "Modern trading platform with smart trades and bots. This site was implemented using technologies such as Gulp collector, HTML, CSS and SCSS preprocessor. It combines rigor and style, made in modern colors. The site has many beautiful and easy-to-use carousels that make the site especially comfortable to use."
+                "description": "INK & WOK is a premium restaurant web application featuring a distinctive Chinese-inspired visual identity, rich imagery, and refined user interactions. The project includes an interactive catalog of 42 dishes and beverages, advanced filtering, a persistent shopping cart, multi-step checkout, table reservation flows, server-side validation, and multilingual support across Chinese, English, and Russian.\n\nThe application emphasizes responsive design, accessibility, performance, reusable components, and automated testing. Restaurant workflows are implemented as a portfolio concept without operational ordering and booking services."
             },
             "thirdItem": {
                 "description": "Informative site with an invitation to Santa's party. This site is designed in the `Carousel` style - each page is a separate semantic page. The site is implemented using technologies such as HTML, CSS, SCSS preprocessor, JavaScript, and the Gulp project builder. The site is entertaining in nature and has specific content and text."
@@ -78,8 +78,8 @@
                     "name": " Prepare a Sleight"
                 },
                 "thirdItem": {
-                    "text": "Trading platform",
-                    "name": " Capico"
+                    "text": "Premium Restaurant Web Application",
+                    "name": " INK & WOK"
                 },
                 "fourthItem": {
                     "text": "Cryptocurrency Website",
@@ -93,7 +93,7 @@
             "text": {
                 "firstItem": "Advolatum is a modern online store offering a wide range of products with full functionality for convenient and secure online shopping. The platform is designed with a focus on the user experience, providing an intuitive interface and easy navigation.",
                 "secondItem": "An interactive website designed to organize and invite guests to an unforgettable holiday party in honor of St. Nicholas Day. The site offers users a convenient and fun way to send invitations, find out the details of the event and prepare for the holiday.",
-                "thirdItem": "Capico is a web—based platform for trading on cryptocurrency exchanges, offering users tools for independent trading and the use of trading bots. The platform supports multichat, cryptocurrency analysis, and integration with multiple exchanges.",
+                "thirdItem": "INK & WOK is a premium restaurant web application featuring a distinctive Chinese-inspired visual identity, rich imagery, and refined user interactions. The project includes an interactive catalog of 42 dishes and beverages, advanced filtering, a persistent shopping cart, multi-step checkout, table reservation flows, server-side validation, and multilingual support across Chinese, English, and Russian.\n\nThe application emphasizes responsive design, accessibility, performance, reusable components, and automated testing. Restaurant workflows are implemented as a portfolio concept without operational ordering and booking services.",
                 "fourthItem": "Foil Network is a multifunctional blockchain platform offering services for creating smart contracts and unique NFTs. It provides a decentralized economy and supports cross-blockchain technologies for data storage and ecosystem management.",
                 "fifthItem": "BM Pravo is a legal platform that provides a wide range of legal services for individuals and legal entities. The site offers professional advice, assistance in drafting and verifying legal documents, as well as representation in court."
             },
