@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type FormEvent, type MouseEvent } from 'react';
 import { HashRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { content, l, projects, type Language, type Project } from './content';
 import resumeData from './resumeData.json';
@@ -22,13 +22,13 @@ function Header({ language, setLanguage }: { language: Language; setLanguage: (v
         <nav className="desktop-nav" aria-label={pick('Основная навигация', 'Main navigation', language)}>{nav}</nav>
         <div className="header-actions">
           <div className="language-switch" aria-label={pick('Язык', 'Language', language)}><button type="button" aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>RU</button><span>/</span><button type="button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button></div>
-          <Link className="resume-header" to="/resume">{pick('Резюме', 'Résumé', language)}</Link>
+          <Link className="resume-header" to="/resume">{pick('Резюме', 'Resume', language)}</Link>
           <button className={`menu-button ${open ? 'is-open' : ''}`} type="button" aria-label={open ? pick('Закрыть меню', 'Close menu', language) : pick('Открыть меню', 'Open menu', language)} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}><span /><span /></button>
         </div>
       </div>
     </header>
     <div className={`mobile-menu ${open ? 'is-open' : ''}`} id="mobile-menu" aria-hidden={!open}>
-      <nav aria-label={pick('Мобильная навигация', 'Mobile navigation', language)}>{nav}<Link to="/resume" onClick={() => setOpen(false)}>{pick('Открыть резюме', 'Open résumé', language)}</Link></nav>
+      <nav aria-label={pick('Мобильная навигация', 'Mobile navigation', language)}>{nav}<Link to="/resume" onClick={() => setOpen(false)}>{pick('Открыть резюме', 'View resume', language)}</Link></nav>
       <Link to="/?section=contacts" className="button button-orange" onClick={() => setOpen(false)}>{pick('Обсудить задачу', 'Discuss a project', language)} <span aria-hidden="true">↗</span></Link>
       <div className="mobile-menu-links"><a href="https://t.me/frontendeeer" target="_blank" rel="noopener noreferrer">@frontendeeer</a><a href={`mailto:${contactEmail}`}>{contactEmail}</a></div>
     </div>
@@ -41,25 +41,25 @@ function Hero({ language }: { language: Language }) {
   return <section className="hero" aria-labelledby="hero-heading"><div className="container hero-container">
     <div className="hero-content"><p className="hero-eyebrow">{l(content.hero.eyebrow, language)}</p><h1 id="hero-heading">{l(content.hero.title, language)}</h1><p className="hero-description">{l(content.hero.description, language)}</p></div>
     <figure className="hero-visual" role="img" aria-label={pick('Коллекция виниловых обложек проектов', 'Vinyl sleeves representing the project collection', language)}><figcaption>Advolatum&nbsp; / &nbsp;{pick('Интернет-магазин', 'Online store', language)}</figcaption></figure>
-    <div className="hero-actions"><Link className="button button-orange" to="/?section=contacts">{pick('Обсудить задачу', 'Discuss a project', language)} <Arrow /></Link><Link className="text-link" to="/?section=works">{pick('Смотреть работы', 'Explore work', language)} <Arrow diagonal={false} /></Link></div>
+    <div className="hero-actions"><Link className="button button-orange" to="/?section=contacts">{pick('Обсудить задачу', 'Discuss a project', language)} <Arrow /></Link><Link className="text-link" to="/?section=works">{pick('Смотреть работы', 'Explore projects', language)} <Arrow diagonal={false} /></Link></div>
     <div className="hero-footer"><span>{l(content.hero.location, language)}</span><span>{pick('Коллекция из 5 работ', 'Collection of 5 projects', language)}</span></div>
   </div></section>;
 }
 
 function Works({ language }: { language: Language }) {
   const featured = projects[0];
-  return <section className="works light-section" id="works" aria-labelledby="works-title"><div className="container"><div className="section-heading"><h2 id="works-title">{pick('Работы', 'Work', language)}</h2><span>05</span></div>
+  return <section className="works light-section" id="works" aria-labelledby="works-title"><div className="container"><div className="section-heading"><h2 id="works-title">{pick('Работы', 'Selected projects', language)}</h2><span>05</span></div>
     <article className="featured-project"><Link className="featured-image" to={`/case/${featured.slug}`} aria-label={`${pick('Смотреть кейс', 'View case', language)} ${featured.title}`}><img src={asset(featured.cover)} alt="Advolatum — главная страница магазина" loading="lazy" /></Link><div className="featured-info"><p className="eyebrow">{l(featured.category, language)}</p><h3>{featured.title}</h3><p>{l(featured.description, language)}</p><Link className="button button-white" to={`/case/${featured.slug}`}>{pick('Смотреть кейс', 'View case', language)} <Arrow /></Link></div></article>
     <div className="project-grid">{projects.slice(1).map((project) => <article className="project-card" key={project.slug}><Link className={`project-cover${project.slug === 'bm-pravo' ? ' project-cover--bm-pravo' : project.slug === 'ink-wok' ? ' project-cover--ink-wok' : ''}`} to={`/case/${project.slug}`} style={{ backgroundColor: project.accent }} aria-label={`${pick('Смотреть кейс', 'View case', language)} ${project.title}`}><img src={asset(project.cover)} alt={`${project.title} — ${l(project.summary, language)}`} loading="lazy" /></Link><Link className="project-title" to={`/case/${project.slug}`}><h3>{project.title}</h3><Arrow /></Link><p>{l(project.summary, language)}</p><small>{l(project.description, language)}</small></article>)}</div>
   </div></section>;
 }
 
 function About({ language }: { language: Language }) {
-  return <section className="about light-section" id="about" aria-labelledby="about-title"><div className="container about-layout"><picture className="portrait"><source media="(max-width: 700px)" srcSet={asset('/design/02-07.jpeg')} /><img src={asset('/design/01-07.jpeg')} alt={pick('Портрет Ивана Бондаренко', 'Portrait of Ivan Bondarenko', language)} loading="lazy" /></picture><div className="about-copy"><p className="eyebrow">{l(content.about.eyebrow, language)}</p><h2 id="about-title">{l(content.name, language)}</h2><p className="about-lead">{l(content.about.first, language)}</p><p>{l(content.about.second, language)}</p></div></div></section>;
+  return <section className="about light-section" id="about" aria-labelledby="about-title"><div className="container about-layout"><picture className="portrait"><source media="(max-width: 700px)" srcSet={asset('/design/02-07.jpeg')} /><img src={asset('/design/01-07.jpeg')} alt={pick('Портрет Ивана Бондаренко', 'Portrait of Ivan Bondarenko', language)} loading="lazy" /></picture><div className="about-heading"><p className="eyebrow">{l(content.about.eyebrow, language)}</p><h2 id="about-title">{l(content.name, language)}</h2></div><div className="about-copy"><p className="about-lead">{l(content.about.first, language)}</p><p>{l(content.about.second, language)}</p></div></div></section>;
 }
 
 function Experience({ language }: { language: Language }) {
-  return <section className="experience light-section" id="experience" aria-labelledby="experience-title"><div className="container"><h2 id="experience-title">{pick('Коммерческий опыт', 'Commercial experience', language)}</h2><div className="experience-list">{content.experience.map((item) => <article className="experience-row" key={item.company.ru}><p className="experience-date">{l(item.date, language)}</p><div><h3>{l(item.company, language)}</h3><p>{l(item.text, language)}</p></div><strong>{l(item.role, language)}</strong></article>)}</div><Link className="button button-dark" to="/resume">{pick('Открыть резюме', 'Open résumé', language)} <Arrow /></Link></div></section>;
+  return <section className="experience light-section" id="experience" aria-labelledby="experience-title"><div className="container"><h2 id="experience-title">{pick('Коммерческий опыт', 'Commercial experience', language)}</h2><div className="experience-list">{content.experience.map((item) => <article className="experience-row" key={item.company.ru}><p className="experience-date">{l(item.date, language)}</p><div><h3>{l(item.company, language)}</h3><p>{l(item.text, language)}</p></div><strong>{l(item.role, language)}</strong></article>)}</div><Link className="button button-dark" to="/resume">{pick('Открыть резюме', 'View resume', language)} <Arrow /></Link></div></section>;
 }
 
 function Stack({ language }: { language: Language }) {
@@ -95,7 +95,7 @@ function ContactForm({ language }: { language: Language }) {
   }
   return <div className="contact-card" aria-live="polite"><h3>{pick('Написать Ивану', 'Write to Ivan', language)}</h3>{status === 'success' ? <div className="form-success"><span className="check-icon" aria-hidden="true">✓</span><h4>{pick('Сообщение отправлено', 'Message sent', language)}</h4><p>{pick('Спасибо! Отвечу на почту, которую вы указали.', 'Thank you! I’ll reply to the email address you provided.', language)}</p><button className="button button-dark" type="button" onClick={() => setStatus('idle')}>{pick('Написать ещё', 'Write again', language)} <Arrow /></button></div> : <form action={formEndpoint} method="POST" onSubmit={submit} noValidate>
     <input type="hidden" name="_subject" value={pick('Заявка с сайта-портфолио', 'Portfolio inquiry', language)} />
-    <label htmlFor="contact-name">{pick('Как к вам обращаться', 'Your name', language)}</label><input id="contact-name" name="from_name" type="text" autoComplete="name" value={values.from_name} onChange={change} aria-invalid={nameError} aria-describedby={nameError ? 'name-error' : undefined} placeholder={pick('Ваше имя', 'Your name', language)} disabled={status === 'sending'} />{nameError && <span className="field-error" id="name-error">{pick('Укажите ваше имя.', 'Please enter your name.', language)}</span>}
+    <label htmlFor="contact-name">{pick('Как к Вам обращаться', 'Your name', language)}</label><input id="contact-name" name="from_name" type="text" autoComplete="name" value={values.from_name} onChange={change} aria-invalid={nameError} aria-describedby={nameError ? 'name-error' : undefined} placeholder={pick('Ваше имя', 'Your name', language)} disabled={status === 'sending'} />{nameError && <span className="field-error" id="name-error">{pick('Укажите ваше имя.', 'Please enter your name.', language)}</span>}
     <label htmlFor="contact-email">{pick('Электронная почта', 'Email address', language)}</label><input id="contact-email" name="email" type="email" autoComplete="email" value={values.email} onChange={change} aria-invalid={emailError} aria-describedby={emailError ? 'email-error' : undefined} placeholder="name@example.com" disabled={status === 'sending'} />{emailError && <span className="field-error" id="email-error">{pick('Укажите полный адрес почты.', 'Enter a complete email address.', language)}</span>}
     <label htmlFor="contact-message">{pick('Что нужно сделать?', 'What do you need?', language)}</label><textarea id="contact-message" name="message" value={values.message} onChange={change} aria-invalid={messageError} aria-describedby={messageError ? 'message-error' : undefined} placeholder={pick('Пара слов о проекте', 'A few words about your project', language)} disabled={status === 'sending'} />{messageError && <span className="field-error" id="message-error">{pick('Опишите задачу.', 'Please describe your project.', language)}</span>}
     {status === 'error' && <div className="form-error" role="alert"><p>{pick('Отправка через форму сейчас недоступна. Сообщение осталось в полях.', 'The form is temporarily unavailable. Your message is still here.', language)}</p><a href={fallbackHref}>{pick('Открыть письмо с вашим текстом', 'Open an email with your message', language)} <Arrow /></a></div>}
@@ -117,9 +117,58 @@ function Case({ language }: { language: Language }) {
 
 function Resume({ language }: { language: Language }) {
   const { contacts } = resumeData;
+  const pdfUrl = asset(`/resume/ivan-bondarenko-${language}.pdf`);
+  const pdfName = `Ivan_Bondarenko_Resume_${language.toUpperCase()}.pdf`;
+  const [pdfFile, setPdfFile] = useState<File | null>(null);
+  const [downloadError, setDownloadError] = useState(false);
+
+  useEffect(() => {
+    setPdfFile(null);
+    setDownloadError(false);
+    const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!isAppleMobile) return;
+    const controller = new AbortController();
+    fetch(pdfUrl, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`PDF returned ${response.status}`);
+        return response.blob();
+      })
+      .then((blob) => { if (!controller.signal.aborted) setPdfFile(new File([blob], pdfName, { type: 'application/pdf' })); })
+      .catch(() => { /* The click handler can retry or offer the direct PDF. */ });
+    return () => controller.abort();
+  }, [pdfUrl, pdfName]);
+
+  async function downloadResume(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    setDownloadError(false);
+    try {
+      let file = pdfFile;
+      if (!file) {
+        const response = await fetch(pdfUrl);
+        if (!response.ok) throw new Error(`PDF returned ${response.status}`);
+        file = new File([await response.blob()], pdfName, { type: 'application/pdf' });
+      }
+      const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isAppleMobile && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: pdfName });
+        return;
+      }
+      const url = URL.createObjectURL(new Blob([file], { type: 'application/octet-stream' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = pdfName;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      setDownloadError(true);
+    }
+  }
   return <main className="resume-page light-section"><div className="container">
     <Link className="back-link" to="/">{pick('На главную', 'Home', language)}</Link>
-    <div className="resume-head"><div><p className="eyebrow">{pick('РЕЗЮМЕ', 'RÉSUMÉ', language)}</p><h1>{l(resumeData.name, language)}</h1><p>{l(resumeData.title, language)}</p><span>{l(resumeData.location, language)}</span></div><a className="button button-dark" href={asset(`/resume/ivan-bondarenko-${language}.pdf`)} download={`Ivan_Bondarenko_Resume_${language.toUpperCase()}.pdf`}>{pick('Скачать резюме', 'Download résumé', language)} <Arrow diagonal={false} /></a></div>
+    <div className="resume-head"><div><p className="eyebrow">{pick('РЕЗЮМЕ', 'RESUME', language)}</p><h1>{l(resumeData.name, language)}</h1><p>{l(resumeData.title, language)}</p><span>{l(resumeData.location, language)}</span></div><div><a className="button button-dark" href={pdfUrl} download={pdfName} onClick={(event) => void downloadResume(event)}>{pick('Скачать резюме', 'Download resume', language)} <Arrow diagonal={false} /></a>{downloadError && <p className="download-error" role="alert">{pick('Не удалось сохранить файл. Откройте PDF и сохраните его из браузера:', 'Could not save the file. Open the PDF and save it from your browser:', language)} <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PDF ↗</a></p>}</div></div>
     <div className="cv-contact-grid" aria-label={pick('Контакты', 'Contacts', language)}><a href={`mailto:${contacts.email}`}>{contacts.email}</a><a href={contacts.telegramUrl} target="_blank" rel="noopener noreferrer">Telegram&nbsp; {contacts.telegram}</a><a href={contacts.githubUrl} target="_blank" rel="noopener noreferrer">GitHub&nbsp; ↗</a><a href={contacts.portfolioUrl} target="_blank" rel="noopener noreferrer">{pick('Портфолио', 'Portfolio', language)}&nbsp; ↗</a></div>
     <section className="cv-summary" aria-labelledby="cv-summary-title"><div className="cv-summary-copy"><p className="eyebrow">{pick('ПРОФИЛЬ', 'PROFILE', language)}</p><h2 id="cv-summary-title">{pick('Обо мне', 'About me', language)}</h2><p>{l(resumeData.summary, language)}</p></div><picture className="cv-portrait"><source media="(max-width: 700px)" srcSet={asset('/design/02-07.jpeg')} /><img src={asset('/design/01-07.jpeg')} alt={pick('Портрет Ивана Бондаренко', 'Portrait of Ivan Bondarenko', language)} loading="lazy" /></picture></section>
     <section className="cv-section" aria-labelledby="cv-experience-title"><div className="cv-section-heading"><p className="eyebrow">01 / {pick('КАРЬЕРА', 'CAREER', language)}</p><h2 id="cv-experience-title">{pick('Опыт работы', 'Experience', language)}</h2></div><div className="cv-experience-list">{resumeData.experience.map((job) => <article className="cv-job" key={job.company.ru}><div className="cv-job-aside"><span>{l(job.period, language)}</span></div><div className="cv-job-main"><h3>{l(job.company, language)}</h3><p className="cv-job-role">{l(job.role, language)}</p><p>{l(job.intro, language)}</p><ul>{job.bullets.map((point) => <li key={point.ru}>{l(point, language)}</li>)}</ul><p className="cv-job-stack"><strong>{pick('Стек:', 'Stack:', language)}</strong> {job.stack}</p></div></article>)}</div></section>

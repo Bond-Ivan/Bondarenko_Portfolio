@@ -380,11 +380,14 @@ h1,h2,h3,h4,p,figure {
 }
 .about-layout {
   display:grid;
-  grid-template-columns:310px 1fr;
-  gap:80px;
+  grid-template-columns:310px minmax(0,1fr);
+  column-gap:80px;
+  row-gap:36px;
   align-items:start
 }
 .portrait {
+  grid-column:1;
+  grid-row:1;
   height:423px;
   overflow:hidden
 }
@@ -393,22 +396,27 @@ h1,h2,h3,h4,p,figure {
   height:100%;
   object-fit:cover
 }
-.about-copy {
+.about-heading {
+  grid-column:2;
+  grid-row:1;
   padding-top:26px
 }
-.about-copy .eyebrow {
+.about-heading .eyebrow {
   color:#193ec1
 }
-.about-copy h2 {
+.about-heading h2 {
   font-size:52px;
   line-height:1.1;
   letter-spacing:-.03em;
   margin:45px 0 34px
 }
-.about-copy p:not(.eyebrow) {
+.about-copy {
+  grid-column:1 / -1;
+  grid-row:2
+}
+.about-copy p {
   font-size:22px;
-  line-height:1.48;
-  max-width:760px
+  line-height:1.48
 }
 .about-copy p+p {
   margin-top:30px
@@ -726,13 +734,15 @@ h1,h2,h3,h4,p,figure {
   letter-spacing:-.05em;
   margin:15px 0 17px
 }
-.resume-head p:not(.eyebrow) {
+.resume-head > div:first-child > p:not(.eyebrow) {
   font-size:clamp(19px,2vw,25px);
   font-weight:700;
   margin-bottom:9px
 }
 .resume-head span { color:#626b7a; font-size:16px }
 .resume-head .button { flex:none; min-width:220px }
+.download-error { max-width:280px; margin-top:12px; color:#a42626; font-size:14px; line-height:1.4 }
+.download-error a { color:inherit; text-decoration:underline }
 .cv-contact-grid {
   display:flex;
   flex-wrap:wrap;
@@ -966,11 +976,11 @@ h1,h2,h3,h4,p,figure {
   .portrait {
     height:350px
   }
-  .about-copy h2 {
+  .about-heading h2 {
     font-size:40px;
     margin:25px 0
   }
-  .about-copy p:not(.eyebrow) {
+  .about-copy p {
     font-size:18px
   }
   .experience-row {
@@ -1162,6 +1172,10 @@ h1,h2,h3,h4,p,figure {
     flex-direction:column;
     gap:0
   }
+  .about-heading {
+    order:0;
+    padding-top:0
+  }
   .portrait {
     order:1;
     width:100%;
@@ -1169,20 +1183,17 @@ h1,h2,h3,h4,p,figure {
     margin-top:20px
   }
   .about-copy {
-    display:contents
+    order:2
   }
-  .about-copy .eyebrow {
-    order:0;
+  .about-heading .eyebrow {
     color:#193ec1;
     font-size:12px
   }
-  .about-copy h2 {
-    order:0;
+  .about-heading h2 {
     font-size:40px;
     margin:28px 0 0
   }
-  .about-copy p:not(.eyebrow) {
-    order:2;
+  .about-copy p {
     font-size:18px;
     line-height:1.45;
     max-width:none;
@@ -1356,7 +1367,7 @@ h1,h2,h3,h4,p,figure {
   .resume-head h1 {
     font-size:clamp(39px,10vw,52px)
   }
-  .resume-head p:not(.eyebrow) {
+  .resume-head > div:first-child > p:not(.eyebrow) {
     font-size:19px
   }
   .resume-head .button { margin-top:24px; min-width:230px }
