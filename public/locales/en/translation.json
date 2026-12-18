@@ -39,7 +39,7 @@
         "title": "Projects",
         "description": "Examples of my projects",
         "firstItem": {
-            "description": "PeakMan — a 30-day program for men on Telegram",
+            "description": "What changes after a month of training? PeakMan brings daily tasks and a personal journal together so participants can compare how they feel at the start and finish.",
             "title": "PeakMan"
         },
         "secondItem": {
@@ -47,7 +47,7 @@
             "description": "A trilingual website for a contemporary Chinese restaurant, with a 42-item menu, delivery and pickup options at checkout, and a table reservation form."
         },
         "thirdItem": {
-            "description": "A drop of water trembles on a leaf. Scroll once and the canopy parts to reveal a valley of giants. Six chapters take you from Jurassic forests to a close encounter with T. rex.",
+            "description": "Explore an ancient forest, dive beneath the ocean and see how a person measures up to T. rex. Across six chapters, you choose where to pause and what to investigate.",
             "title": "PRIMAL"
         },
         "card": {
@@ -58,13 +58,13 @@
                 "content": "Familiarize"
             },
             "firstItem": {
-                "description": "PeakMan is a Telegram Mini App for men. Over 30 days, users complete daily tasks, build habits and track their sleep and well-being. A calendar shows completed days, and profile charts let them compare their progress with day one."
+                "description": "PeakMan is a Telegram mini app for men who want to make exercise part of their daily routine. The 30-day programme starts with a few questions about sleep quality, energy and mood. Those answers give participants a baseline to revisit a month later. Each day has a specific goal. On the day devoted to movement, for example, the aim is to walk 8,000 steps and spend 15 to 20 minutes on an activity of your choice. The app explains the purpose of the task and gives you space to record how you feel that evening."
             },
             "secondItem": {
                 "description": "INK & WOK is a website for a contemporary Chinese restaurant. Guests can build a delivery or pickup order, or choose a date, time and party size for a table reservation.\n\nThe menu features 42 dishes and drinks. Guests can filter for spicy or vegetarian options and check ingredients, allergens and heat levels before adding a dish. The cart persists between visits. Checkout and reservations both use Hong Kong local time.\n\nI designed a PostgreSQL schema in Supabase for orders, reservations and guest messages, with database permissions that restrict direct access to the tables. The server validates form submissions and recalculates order totals using menu prices."
             },
             "thirdItem": {
-                "description": "What does a twelve-metre T. rex look like up close? PRIMAL puts its silhouette beside a 1.75-metre human figure to bring that number to life. Tap the marker by its eye to find out why scientists doubt the familiar claim that T. rex could only see moving prey."
+                "description": "In PRIMAL, you control the camera on a journey through prehistoric Earth. Scroll and the branches in the foreground part to reveal a valley. Linger by the river, study the animals along its banks and open field notes directly on the illustration. In the T. rex chapter, a 12-metre predator appears alongside a person 1.75 metres tall, both drawn to the same scale. The marker beside its eye opens a field note on a familiar question. Could T. rex spot prey that stood perfectly still?"
             }
         },
         "tab": {
@@ -91,11 +91,11 @@
                 }
             },
             "text": {
-                "firstItem": "Advolatum is a modern online store offering a wide range of products with full functionality for convenient and secure online shopping. The platform is designed with a focus on the user experience, providing an intuitive interface and easy navigation.",
-                "secondItem": "What does a twelve-metre T. rex look like up close? PRIMAL puts its silhouette beside a 1.75-metre human figure to bring that number to life. Tap the marker by its eye to find out why scientists doubt the familiar claim that T. rex could only see moving prey.",
+                "firstItem": "There are two ways to explore the collection. Browse the lookbook to see how the pieces work together, or head straight to the catalogue if you already have a particular coat or colour in mind. Advolatum takes orders by request. Shoppers specify a size and preferred colour for each piece. The store then checks availability and arranges delivery and payment. I made that process clear on the product page, before shoppers add anything to their cart. Shoppers can order a complete outfit in a single request. The store receives the style, size, colour and quantity of every item along with the customer’s contact details. The first call can go straight to availability and delivery.",
+                "secondItem": "In PRIMAL, you control the camera on a journey through prehistoric Earth. Scroll and the branches in the foreground part to reveal a valley. Linger by the river, study the animals along its banks and open field notes directly on the illustration. In the T. rex chapter, a 12-metre predator appears alongside a person 1.75 metres tall, both drawn to the same scale. The marker beside its eye opens a field note on a familiar question. Could T. rex spot prey that stood perfectly still? Each visitor leaves with a personal expedition journal. Returning in the same browser, they can revisit discoveries, follow the scientific sources and see which details of an animal’s appearance come from fossils and which reflect the artist’s interpretation. The entire expedition is available in Russian, English and Chinese.",
                 "thirdItem": "INK & WOK is a website for a contemporary Chinese restaurant. Guests can build a delivery or pickup order, or choose a date, time and party size for a table reservation.\n\nThe menu features 42 dishes and drinks. Guests can filter for spicy or vegetarian options and check ingredients, allergens and heat levels before adding a dish. The cart persists between visits. Checkout and reservations both use Hong Kong local time.\n\nI designed a PostgreSQL schema in Supabase for orders, reservations and guest messages, with database permissions that restrict direct access to the tables. The server validates form submissions and recalculates order totals using menu prices.",
-                "fourthItem": "I built a 30-day program for men with React and TypeScript. Users can plan workouts, track habits and see how they feel over time. I also created a 15-screen interactive demo for the website.",
-                "fifthItem": "BM Pravo is a legal platform that provides a wide range of legal services for individuals and legal entities. The site offers professional advice, assistance in drafting and verifying legal documents, as well as representation in court."
+                "fourthItem": "PeakMan is a Telegram mini app for men who want to make exercise part of their daily routine. The 30-day programme starts with a few questions about sleep quality, energy and mood. Those answers give participants a baseline to revisit a month later. Each day has a specific goal. On the day devoted to movement, for example, the aim is to walk 8,000 steps and spend 15 to 20 minutes on an activity of your choice. The app explains the purpose of the task and gives you space to record how you feel that evening. By the end of the month, each participant has a personal record of their routine. The calendar shows which days they completed, while the charts trace changes in sleep and energy. A final check-in lets them compare their answers with day one and decide which habits to keep.",
+                "fifthItem": "BM Pravo advises Russian and international companies, entrepreneurs and individuals. Some visitors are planning to enter the Russian market. Others need help with a property purchase or an inheritance. Consider a business owner looking to open a representative office in Russia. The investment section lists this service alongside company registration and joint ventures. The team profiles then show which lawyers specialise in corporate law. Before the first consultation, clients can check what the lawyers cover and prepare questions about their case. They can call, start a conversation on Telegram or WhatsApp, or leave their details in a short form to request a call back."
             },
             "button": "More detailed"
         }

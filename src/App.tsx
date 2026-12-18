@@ -149,7 +149,7 @@ function Case({ language }: { language: Language }) {
     {project.slug === 'peakman' && (
       <p className="case-live-note">
         <a href={project.url} target="_blank" rel="noopener noreferrer">
-          {pick('Посмотреть демо на сайте', 'Explore the demo', '体验在线演示', language)} <Arrow />
+          {pick('Перейти на сайт PeakMan', 'Visit PeakMan', '访问 PeakMan 网站', language)} <Arrow />
         </a>
       </p>
     )}
