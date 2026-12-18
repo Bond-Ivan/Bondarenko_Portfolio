@@ -1508,7 +1508,7 @@ a:hover::after,a:focus-visible::after { width:100% }
 .project-cover.project-cover--ink-wok,
 .case-image.case-image--ink-wok:not(.case-image--framed) {
   height:auto;
-  aspect-ratio:var(--preview-ratio, 2048/1144);
+  aspect-ratio:var(--preview-ratio, 2304/1282);
   padding:0;
   background:transparent;
 }
@@ -1536,7 +1536,7 @@ a:hover::after,a:focus-visible::after { width:100% }
   .project-cover.project-cover--foil-network { aspect-ratio:2304/1280 }
   .project-cover.project-cover--bm-pravo {
     height:auto;
-    aspect-ratio:2048/1144;
+    aspect-ratio:2304/1282;
   }
   .project-cover.project-cover--bm-pravo img {
     object-fit:contain;
