@@ -17,7 +17,7 @@ Source branch: `codex/ink-wok-project`. The local visual result was accepted for
 - `npm run build`: passed.
 - This repository has no existing unit or E2E test command.
 - Actual Chrome checks: RU/EN at 1440, 768 and 390 px; image decoding and proportions, project order, twelve features, status, private GitHub link absence, live site link and horizontal overflow. Six combinations passed with no page errors.
-- Browser click opened the production site at `https://ink-wok-eta.vercel.app/en` and loaded its page title.
+- Browser click opened the production site on its original deployment URL and loaded its page title.
 - Screenshots and browser results: `/private/tmp/portfolio-ink-wok-review/README.md` and `results.json`.
 - Dependency installation reported 20 existing dependency advisories (1 low, 4 moderate, 14 high, 1 critical). The package manifest and lockfile are unchanged; dependency upgrades are outside this project-content change.
 
