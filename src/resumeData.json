@@ -1,19 +1,23 @@
 {
   "name": {
     "ru": "Иван Дмитриевич Бондаренко",
-    "en": "Ivan Dmitrievich Bondarenko"
+    "en": "Ivan Dmitrievich Bondarenko",
+    "zh": "伊万·德米特里耶维奇·邦达连科"
   },
   "title": {
     "ru": "Frontend-разработчик · React и TypeScript",
-    "en": "Frontend Developer · React and TypeScript"
+    "en": "Frontend Developer · React and TypeScript",
+    "zh": "前端开发工程师 · React 与 TypeScript"
   },
   "location": {
     "ru": "Москва, Россия",
-    "en": "Moscow, Russia"
+    "en": "Moscow, Russia",
+    "zh": "俄罗斯，莫斯科"
   },
   "summary": {
     "ru": "Разрабатываю корпоративные веб-приложения на React и TypeScript: от проработки требований и архитектуры компонентов до выпуска в production. Работал со сложной бизнес-логикой, формами, REST API и автоматизированным тестированием. Участвую в технических решениях, Code Review и развитии команды.",
-    "en": "I build corporate web applications with React and TypeScript, from requirements and component architecture through production release. My work covers complex business logic, forms, REST APIs and automated testing. I contribute to technical decisions, code reviews and team development."
+    "en": "I build corporate web applications with React and TypeScript, from requirements and component architecture through production release. My work covers complex business logic, forms, REST APIs and automated testing. I contribute to technical decisions, code reviews and team development.",
+    "zh": "我使用 React 和 TypeScript 开发企业级 Web 应用，参与从需求分析、组件架构设计到生产环境发布的全过程。熟悉复杂业务逻辑、表单开发、REST API 集成和自动化测试，参与技术决策、代码审查和团队成员培养。"
   },
   "contacts": {
     "email": "bond.front@gmail.com",
@@ -28,45 +32,55 @@
     {
       "period": {
         "ru": "Апрель 2024 — настоящее время",
-        "en": "April 2024 — present"
+        "en": "April 2024 — present",
+        "zh": "2024 年 4 月至今"
       },
       "company": {
         "ru": "Райффайзенбанк",
-        "en": "Raiffeisenbank"
+        "en": "Raiffeisenbank",
+        "zh": "Raiffeisenbank"
       },
       "role": {
         "ru": "Frontend-разработчик",
-        "en": "Frontend Developer"
+        "en": "Frontend Developer",
+        "zh": "前端开发工程师"
       },
       "url": "https://www.raiffeisen.ru/",
       "intro": {
         "ru": "Разработка внутренней маркетинговой платформы для управления кампаниями, аудиториями, контентом и клиентскими коммуникациями. Работа в команде из двух frontend-разработчиков; самостоятельное ведение задач от требований до production.",
-        "en": "Developing an internal marketing platform for campaigns, audiences, content and customer communications. Working in a two-person frontend team and delivering features independently from requirements to production."
+        "en": "Developing an internal marketing platform for campaigns, audiences, content and customer communications. Working in a two-person frontend team and delivering features independently from requirements to production.",
+        "zh": "在两人前端团队中开发内部营销平台，管理营销活动、目标受众、内容和客户沟通。从需求分析到上线，独立负责功能交付。"
       },
       "bullets": [
         {
           "ru": "Участвовал в разделении процесса маркетинговых активностей на Campaigns и Content Registry: контент и условия его показа стали управляться независимо, а материалы — переиспользоваться в разных кампаниях.",
-          "en": "Helped split marketing activities into Campaigns and Content Registry, enabling independent management of content and display rules and reuse across campaigns."
+          "en": "Helped split marketing activities into Campaigns and Content Registry, enabling independent management of content and display rules and reuse across campaigns.",
+          "zh": "参与将营销业务拆分为营销活动和内容库两个模块，使内容与展示规则可以独立管理，同一份素材可用于多个活动。"
         },
         {
           "ru": "Реализовал ключевые части реестра контента, многошагового конструктора кампаний и интерфейсов управления аудиториями: сложная бизнес-логика, динамические формы, валидация и REST API.",
-          "en": "Built key parts of the content registry, multi-step campaign builder and audience management interfaces, including complex business logic, dynamic forms, validation and REST API integration."
+          "en": "Built key parts of the content registry, multi-step campaign builder and audience management interfaces, including complex business logic, dynamic forms, validation and REST API integration.",
+          "zh": "开发内容库、多步骤营销活动创建向导和受众管理界面的核心功能，处理复杂业务逻辑、动态表单、数据校验及 REST API 对接。"
         },
         {
           "ru": "Разработал более девяти переиспользуемых UI-компонентов. Рефакторинг выбора аудитории сократил код формы на 63% и позволил применять общую логику в трёх местах приложения.",
-          "en": "Created 9+ reusable UI components. Refactoring audience selection reduced form code by 63% and reused the shared logic in three parts of the application."
+          "en": "Created 9+ reusable UI components. Refactoring audience selection reduced form code by 63% and reused the shared logic in three parts of the application.",
+          "zh": "开发了 9 个以上可复用的 UI 组件。重构受众选择功能后，表单代码量减少了 63%，抽取出的通用逻辑在三处复用。"
         },
         {
           "ru": "Написал не менее 90 автоматизированных тестовых сценариев; проводил Code Review, участвовал в рефакторинге и технических решениях.",
-          "en": "Wrote at least 90 automated test scenarios; conducted code reviews and contributed to refactoring and technical decisions."
+          "en": "Wrote at least 90 automated test scenarios; conducted code reviews and contributed to refactoring and technical decisions.",
+          "zh": "编写了至少 90 个自动化测试场景，参与代码审查、重构和技术决策。"
         },
         {
           "ru": "Добавил идентификатор страницы в 32 точки формирования аналитических событий маркетинговых коммуникаций.",
-          "en": "Added a page identifier to 32 marketing communication analytics event points."
+          "en": "Added a page identifier to 32 marketing communication analytics event points.",
+          "zh": "为营销触达分析的 32 个事件埋点添加页面标识。"
         },
         {
           "ru": "Помогал стажёру освоиться в проекте и работал с системными аналитиками, backend-разработчиками и QA-инженерами.",
-          "en": "Mentored an intern and collaborated with systems analysts, backend developers and QA engineers."
+          "en": "Mentored an intern and collaborated with systems analysts, backend developers and QA engineers.",
+          "zh": "指导实习生熟悉项目，与系统分析师、后端开发人员和测试工程师协作。"
         }
       ],
       "stack": "React, TypeScript, JavaScript, React Hook Form, Yup, TanStack Query, REST API, Jest, React Testing Library, Playwright, Git, GitLab CI/CD"
@@ -74,29 +88,35 @@
     {
       "period": {
         "ru": "Февраль — март 2024",
-        "en": "February — March 2024"
+        "en": "February — March 2024",
+        "zh": "2024 年 2 月至 3 月"
       },
       "company": {
         "ru": "Банк ДОМ.РФ",
-        "en": "DOM.RF Bank"
+        "en": "DOM.RF Bank",
+        "zh": "DOM.RF 银行"
       },
       "role": {
         "ru": "Тестировщик ПО",
-        "en": "Software QA Engineer"
+        "en": "Software QA Engineer",
+        "zh": "软件测试工程师"
       },
       "url": "https://дом.рф/",
       "intro": {
         "ru": "Функциональное, регрессионное и UI-тестирование веб-приложений.",
-        "en": "Functional, regression and UI testing of web applications."
+        "en": "Functional, regression and UI testing of web applications.",
+        "zh": "负责 Web 应用的功能测试、回归测试和用户界面测试。"
       },
       "bullets": [
         {
           "ru": "Составлял тест-кейсы и матрицу покрытия требований, выявлял и документировал дефекты.",
-          "en": "Prepared test cases and requirements coverage matrices; identified and documented defects."
+          "en": "Prepared test cases and requirements coverage matrices; identified and documented defects.",
+          "zh": "编写测试用例和需求覆盖矩阵，发现并记录缺陷。"
         },
         {
           "ru": "Использовал Chrome DevTools для диагностики и проверял функциональность перед релизами.",
-          "en": "Used Chrome DevTools for diagnostics and verified functionality before releases."
+          "en": "Used Chrome DevTools for diagnostics and verified functionality before releases.",
+          "zh": "使用 Chrome DevTools 排查问题，在版本发布前验证功能。"
         }
       ],
       "stack": "Chrome DevTools"
@@ -104,33 +124,40 @@
     {
       "period": {
         "ru": "Сентябрь — ноябрь 2023",
-        "en": "September — November 2023"
+        "en": "September — November 2023",
+        "zh": "2023 年 9 月至 11 月"
       },
       "company": {
         "ru": "Фриланс и собственные проекты",
-        "en": "Freelance and personal projects"
+        "en": "Freelance and personal projects",
+        "zh": "自由职业与个人项目"
       },
       "role": {
         "ru": "Frontend-разработчик",
-        "en": "Frontend Developer"
+        "en": "Frontend Developer",
+        "zh": "前端开发工程师"
       },
       "url": "https://bond-ivan.github.io/Bondarenko_Portfolio/",
       "intro": {
         "ru": "Разработка сайтов и лендингов с нуля для собственных проектов и частных заказов.",
-        "en": "Built websites and landing pages from scratch for personal projects and private clients."
+        "en": "Built websites and landing pages from scratch for personal projects and private clients.",
+        "zh": "为个人项目和客户从零开发网站与落地页。"
       },
       "bullets": [
         {
           "ru": "С партнёром разрабатывал, запускал и сопровождал проект Cripto dog в криптовалютной тематике.",
-          "en": "Co-developed, launched and maintained the crypto-related Cripto dog project with a partner."
+          "en": "Co-developed, launched and maintained the crypto-related Cripto dog project with a partner.",
+          "zh": "与合作伙伴共同开发、上线并维护加密货币相关项目 Cripto dog。"
         },
         {
           "ru": "Реализовывал компонентную структуру React-приложений, маршрутизацию и управление состоянием.",
-          "en": "Implemented component architecture, routing and state management in React applications."
+          "en": "Implemented component architecture, routing and state management in React applications.",
+          "zh": "在 React 应用中实现组件架构、路由和状态管理。"
         },
         {
           "ru": "Адаптировал интерфейсы для мобильных и десктопных устройств, исправлял ошибки и развивал функциональность.",
-          "en": "Made interfaces responsive across mobile and desktop, fixed bugs and extended features."
+          "en": "Made interfaces responsive across mobile and desktop, fixed bugs and extended features.",
+          "zh": "适配移动端和桌面端界面，修复缺陷并扩展功能。"
         }
       ],
       "stack": "React, JavaScript, HTML5, CSS3, Git"
@@ -141,22 +168,26 @@
       "year": "2025",
       "institution": {
         "ru": "РГУ нефти и газа имени И. М. Губкина",
-        "en": "Gubkin Russian State University of Oil and Gas"
+        "en": "Gubkin Russian State University of Oil and Gas",
+        "zh": "俄罗斯国立古勃金石油天然气大学"
       },
       "detail": {
         "ru": "Высшее образование · Юридический факультет, корпоративные отношения и информационные технологии",
-        "en": "Higher education · Faculty of Law, corporate relations and information technology"
+        "en": "Higher education · Faculty of Law, corporate relations and information technology",
+        "zh": "高等教育 · 法学院，企业关系与信息技术方向"
       }
     },
     {
       "year": "2023",
       "institution": {
         "ru": "РГУ нефти и газа имени И. М. Губкина",
-        "en": "Gubkin Russian State University of Oil and Gas"
+        "en": "Gubkin Russian State University of Oil and Gas",
+        "zh": "俄罗斯国立古勃金石油天然气大学"
       },
       "detail": {
         "ru": "Курс «Базы данных и экспертные системы» · Администратор базы данных",
-        "en": "Course in Databases and Expert Systems · Database Administrator"
+        "en": "Course in Databases and Expert Systems · Database Administrator",
+        "zh": "《数据库与专家系统》课程 · 数据库管理员"
       }
     }
   ],
@@ -164,28 +195,34 @@
     {
       "label": {
         "ru": "Frontend и архитектура",
-        "en": "Frontend and architecture"
+        "en": "Frontend and architecture",
+        "zh": "前端开发与架构"
       },
-      "items": "React, TypeScript, JavaScript ES6+, Redux, Redux Toolkit, Zustand, React Router, SPA, i18next, Design Systems, Frontend Architecture"
+      "items": "React, TypeScript, JavaScript ES6+, Redux, Redux Toolkit, Zustand, React Router, SPA, i18next, Design Systems, Frontend Architecture",
+      "itemsZh": "React、TypeScript、JavaScript ES6+、Redux、Redux Toolkit、Zustand、React Router、单页应用（SPA）、i18next、设计系统、前端架构"
     },
     {
       "label": {
         "ru": "Данные и формы",
-        "en": "Data and forms"
+        "en": "Data and forms",
+        "zh": "数据与表单"
       },
       "items": "TanStack Query, React Hook Form, Yup, REST API, Node.js"
     },
     {
       "label": {
         "ru": "Качество",
-        "en": "Quality"
+        "en": "Quality",
+        "zh": "质量保障"
       },
-      "items": "Jest, React Testing Library, Playwright, Unit Testing, E2E Testing, Performance Optimization, Code Review, Refactoring"
+      "items": "Jest, React Testing Library, Playwright, Unit Testing, E2E Testing, Performance Optimization, Code Review, Refactoring",
+      "itemsZh": "Jest、React Testing Library、Playwright、单元测试、端到端测试、性能优化、代码审查、重构"
     },
     {
       "label": {
         "ru": "Вёрстка и инструменты",
-        "en": "Layout and tooling"
+        "en": "Layout and tooling",
+        "zh": "页面布局与工具"
       },
       "items": "HTML5, CSS3, Webpack, Vite, Git, GitLab, CI/CD"
     }
@@ -193,15 +230,18 @@
   "languages": [
     {
       "ru": "Русский — родной",
-      "en": "Russian — native"
+      "en": "Russian — native",
+      "zh": "俄语（母语）"
     },
     {
       "ru": "Английский — B1",
-      "en": "English — B1"
+      "en": "English — B1",
+      "zh": "英语（B1）"
     }
   ],
   "additional": {
     "ru": "Гражданство и разрешение на работу: Россия · полная занятость · гибридный, офисный или удалённый формат · готов к переезду и командировкам · водительские права категории B",
-    "en": "Russian citizen with work authorization in Russia · full-time · hybrid, on-site or remote · open to relocation and business travel · category B driving licence"
+    "en": "Russian citizen with work authorization in Russia · full-time · hybrid, on-site or remote · open to relocation and business travel · category B driving licence",
+    "zh": "俄罗斯公民，可在俄罗斯合法工作。求职意向为全职，可接受混合办公、现场办公或远程工作，愿意搬迁及出差。持有 B 类驾驶证。"
   }
 }

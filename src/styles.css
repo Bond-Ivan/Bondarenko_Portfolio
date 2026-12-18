@@ -1547,3 +1547,63 @@ a:hover::after,a:focus-visible::after { width:100% }
     object-position:center;
   }
 }
+
+/* Only Chinese glyphs in the portfolio are bundled. */
+@font-face {
+  font-family: "Portfolio SC";
+  src: url('./assets/fonts/noto-sc.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2E80-9FFF,U+FF00-FFEF;
+}
+:root:lang(zh), .language-switch button:lang(zh) {
+  font-family: Onest, "Portfolio SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-break: strict;
+}
+.language-switch { white-space: nowrap; flex-shrink: 0 }
+.language-switch button { min-height: 36px; min-width: 22px; font-size: 13px }
+.language-switch button:lang(zh) { min-width: 28px }
+:lang(zh) :is(h1,h2,h3,.eyebrow,.hero-eyebrow,.brand strong) {
+  letter-spacing: 0;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+:lang(zh) :is(.project-card small,.case-details p,.case-project-features,.cv-job-main li,.cv-detail p,.cv-summary-copy p,.experience-row p,.about-copy p,.contacts-copy p,.hero-description) {
+  line-height: 1.68;
+}
+:lang(zh) .hero h1 { font-size:clamp(42px,4vw,56px); line-height:1.26 }
+:lang(zh) .hero-description { margin-top: 30px }
+:lang(zh) .cv-job-aside { line-height:1.6 }
+:lang(zh) .resume-head h1 { font-size:clamp(32px,4vw,52px); line-height:1.3 }
+@media(max-width:1100px) {
+  .desktop-nav { gap:14px }
+  .header-inner { gap:15px }
+}
+@media(max-width:700px) {
+  :lang(zh) .hero h1 { font-size:clamp(27px,7.8vw,36px) }
+  :lang(zh) .resume-head h1 { font-size:clamp(24px,6.6vw,32px) }
+  .header-actions { gap:10px }
+  .header-inner { gap:8px }
+}
+@media(max-width:420px) {
+  .brand strong { font-size:clamp(15px,4.7vw,19px) }
+  .brand span { font-size:11px }
+  .language-switch { gap:2px }
+  .language-switch button { font-size:12px }
+  .menu-button { width:27px }
+}
+@media(max-width:359px) {
+  .header-inner { width:calc(100% - 24px); gap:5px }
+  .header-actions { gap:6px }
+}
+:lang(zh) .hero-description { text-wrap:balance }
+.case-details p,.cv-job-main,.cv-detail { overflow-wrap:anywhere }
+@media(max-width:780px) {
+  .header-inner .brand { min-width:0; flex:0 1 auto }
+  .header-actions { flex-shrink:0 }
+  .hero h1,.experience h2,.contacts-copy h2,.resume-head h1 { overflow-wrap:anywhere }
+}
+@media(max-width:420px) {
+  .hero h1:not(:lang(zh)) { font-size:clamp(27px,8.35vw,35px) }
+  .experience h2 { font-size:clamp(32px,9vw,38px) }
+}

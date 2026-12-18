@@ -1,12 +1,14 @@
-"""Build the two downloadable CV PDFs from src/resumeData.json.
+"""Build the downloadable CV PDFs from src/resumeData.json.
 
-Requires ReportLab and a Cyrillic-capable Noto Sans installation.
+Requires ReportLab and a Noto Sans. For zh, set RESUME_FONT_DIR to the directory containing
+NotoSansSC-Regular.ttf and NotoSansSC-Bold.ttf.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -48,9 +50,12 @@ def font_file(name: str) -> str:
     raise FileNotFoundError(f"Install Noto Sans to generate the PDFs: {name}")
 
 
-pdfmetrics.registerFont(TTFont("NotoSans", font_file("NotoSans-Regular.ttf")))
-pdfmetrics.registerFont(TTFont("NotoSans-Bold", font_file("NotoSans-Bold.ttf")))
-pdfmetrics.registerFontFamily("NotoSans", normal="NotoSans", bold="NotoSans-Bold")
+def register_fonts(language: str) -> None:
+    family = 'NotoSansSC' if language == 'zh' else 'NotoSans'
+    for suffix, weight in [('', 'Regular'), ('-Bold', 'Bold')]:
+        pdfmetrics.registerFont(TTFont('NotoSans' + suffix, font_file(f'{family}-{weight}.ttf')))
+    pdfmetrics.registerFontFamily('NotoSans', normal='NotoSans', bold='NotoSans-Bold')
+
 
 NAVY = colors.HexColor("#0a101f")
 INK = colors.HexColor("#11141b")
@@ -116,7 +121,7 @@ def first_page(canvas, doc, language: str) -> None:
     draw_link(canvas, 44, 696, contacts["email"], "mailto:" + contacts["email"])
     draw_link(canvas, 295, 696, "Telegram  " + contacts["telegram"], contacts["telegramUrl"])
     draw_link(canvas, 44, 675, "GitHub  " + contacts["github"], contacts["githubUrl"])
-    draw_link(canvas, 295, 675, "Portfolio  " + contacts["portfolio"], contacts["portfolioUrl"])
+    draw_link(canvas, 295, 675, ("作品集  " if language == "zh" else "Portfolio  ") + contacts["portfolio"], contacts["portfolioUrl"])
     footer(canvas, doc, language)
     canvas.restoreState()
 
@@ -167,13 +172,14 @@ def job_story(job: dict, language: str, st: dict) -> list:
     ]))
     block = [heading, Paragraph(markup(local(job["role"], language)), st["role"]), Paragraph(markup(local(job["intro"], language)), st["body"])]
     block += [Paragraph(markup(local(point, language)), st["bullet"], bulletText="•") for point in job["bullets"]]
-    stack_label = "Стек" if language == "ru" else "Stack"
+    stack_label = "技术栈" if language == "zh" else "Стек" if language == "ru" else "Stack"
     block.append(Paragraph(f"<b>{stack_label}:</b> {markup(job['stack'])}", st["small"]))
     block.append(Spacer(1, 11))
     return block
 
 
 def build(language: str) -> Path:
+    register_fonts(language)
     DEST.mkdir(parents=True, exist_ok=True)
     target = DEST / f"ivan-bondarenko-{language}.pdf"
     doc = BaseDocTemplate(str(target), pagesize=A4, leftMargin=44, rightMargin=44, topMargin=0, bottomMargin=0,
@@ -185,14 +191,20 @@ def build(language: str) -> Path:
         PageTemplate(id="Later", frames=[later], onPage=lambda c, d: later_page(c, d, language)),
     ])
     st = styles()
+    if language == 'zh':
+        for style in st.values():
+            style.wordWrap = 'CJK'
+            style.leading *= 1.1
+        st['bullet'].bulletFontName = 'NotoSans'
     story = [NextPageTemplate("Later")]
-    section(story, "01 / ПРОФИЛЬ" if language == "ru" else "01 / PROFILE", "Обо мне" if language == "ru" else "Profile", st)
+    section(story, "01 / 个人简介" if language == "zh" else "01 / ПРОФИЛЬ" if language == "ru" else "01 / PROFILE", "关于我" if language == "zh" else "Обо мне" if language == "ru" else "Profile", st)
     story.append(Paragraph(markup(local(DATA["summary"], language)), st["summary"]))
-    section(story, "02 / КАРЬЕРА" if language == "ru" else "02 / CAREER", "Опыт работы" if language == "ru" else "Experience", st)
+    section(story, "02 / 职业发展" if language == "zh" else "02 / КАРЬЕРА" if language == "ru" else "02 / CAREER", "工作经历" if language == "zh" else "Опыт работы" if language == "ru" else "Experience", st)
     for job in DATA["experience"]:
-        story.extend(job_story(job, language, st))
-    section(story, "03 / ИНСТРУМЕНТЫ" if language == "ru" else "03 / TOOLKIT", "Навыки" if language == "ru" else "Skills", st)
-    rows = [[Paragraph(markup(local(group["label"], language)), st["skill_label"]), Paragraph(markup(group["items"]), st["body"])] for group in DATA["skills"]]
+        block = job_story(job, language, st)
+        story.extend([KeepTogether(block)] if language == "zh" else block)
+    section(story, "03 / 技术能力" if language == "zh" else "03 / ИНСТРУМЕНТЫ" if language == "ru" else "03 / TOOLKIT", "专业技能" if language == "zh" else "Навыки" if language == "ru" else "Skills", st)
+    rows = [[Paragraph(markup(local(group["label"], language)), st["skill_label"]), Paragraph(markup(group.get("itemsZh", group["items"]) if language == "zh" else group["items"]), st["body"])] for group in DATA["skills"]]
     table = Table(rows, colWidths=[152, 350], hAlign="LEFT")
     table.setStyle(TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -203,13 +215,13 @@ def build(language: str) -> Path:
         ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
     ]))
     story.append(table)
-    section(story, "04 / ОБУЧЕНИЕ" if language == "ru" else "04 / EDUCATION", "Образование" if language == "ru" else "Education", st)
+    section(story, "04 / 学习经历" if language == "zh" else "04 / ОБУЧЕНИЕ" if language == "ru" else "04 / EDUCATION", "教育背景" if language == "zh" else "Образование" if language == "ru" else "Education", st)
     for item in DATA["education"]:
         story.append(KeepTogether([
             Paragraph(f"<b>{item['year']} · {markup(local(item['institution'], language))}</b>", st["body"]),
             Paragraph(markup(local(item["detail"], language)), st["small"]),
         ]))
-    section(story, "05 / ДОПОЛНИТЕЛЬНО" if language == "ru" else "05 / ADDITIONAL", "Языки и условия" if language == "ru" else "Languages and availability", st)
+    section(story, "05 / 其他信息" if language == "zh" else "05 / ДОПОЛНИТЕЛЬНО" if language == "ru" else "05 / ADDITIONAL", "语言与求职意向" if language == "zh" else "Языки и условия" if language == "ru" else "Languages and availability", st)
     story.append(Paragraph(markup(" · ".join(local(item, language) for item in DATA["languages"])), st["body"]))
     story.append(Paragraph(markup(local(DATA["additional"], language)), st["small"]))
     doc.build(story)
@@ -217,5 +229,5 @@ def build(language: str) -> Path:
 
 
 if __name__ == "__main__":
-    for lang in ("ru", "en"):
+    for lang in sys.argv[1:] or ("ru", "en"):
         print(build(lang))
