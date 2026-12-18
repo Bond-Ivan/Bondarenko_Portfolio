@@ -39,8 +39,8 @@
         "title": "Projects",
         "description": "Examples of my projects",
         "firstItem": {
-            "description": "FOIL Network website - technology for identity verification in the field of cryptocurrency",
-            "title": "Cripto-Project"
+            "description": "PeakMan — a 30-day program for men on Telegram",
+            "title": "PeakMan"
         },
         "secondItem": {
             "title": "INK & WOK",
@@ -58,7 +58,7 @@
                 "content": "Familiarize"
             },
             "firstItem": {
-                "description": "FOIL Network website - identity verification technology in the field of cryptocurrencies. This project was implemented using development tools such as HTML, SCSS preprocessor, JavaScript. The Gulp project builder was used. The project is made in colorful colors and tones that go well with the content on the site. It looks modern and is certainly pleasing to the eye."
+                "description": "PeakMan is a Telegram Mini App for men. Over 30 days, users complete daily tasks, build habits and track their sleep and well-being. A calendar shows completed days, and profile charts let them compare their progress with day one."
             },
             "secondItem": {
                 "description": "INK & WOK is a premium restaurant website featuring a distinctive Chinese-inspired visual identity, rich imagery, and refined user interactions. The project includes an interactive catalog of 42 dishes and beverages, advanced filtering, a persistent shopping cart, multi-step checkout, table reservation flows, server-side validation, and multilingual support across Chinese, English, and Russian.\n\nThe website emphasizes responsive design, accessibility, performance, reusable components, and automated testing. Restaurant workflows are implemented as a portfolio concept without operational ordering and booking services."
@@ -82,8 +82,8 @@
                     "name": " INK & WOK"
                 },
                 "fourthItem": {
-                    "text": "Cryptocurrency Website",
-                    "name": " Foil Network"
+                    "text": "Telegram Mini App",
+                    "name": " PeakMan"
                 },
                 "fifthItem": {
                     "text": "Legal website",
@@ -94,7 +94,7 @@
                 "firstItem": "Advolatum is a modern online store offering a wide range of products with full functionality for convenient and secure online shopping. The platform is designed with a focus on the user experience, providing an intuitive interface and easy navigation.",
                 "secondItem": "What does a twelve-metre T. rex look like up close? PRIMAL puts its silhouette beside a 1.75-metre human figure to bring that number to life. Tap the marker by its eye to find out why scientists doubt the familiar claim that T. rex could only see moving prey.",
                 "thirdItem": "INK & WOK is a premium restaurant website featuring a distinctive Chinese-inspired visual identity, rich imagery, and refined user interactions. The project includes an interactive catalog of 42 dishes and beverages, advanced filtering, a persistent shopping cart, multi-step checkout, table reservation flows, server-side validation, and multilingual support across Chinese, English, and Russian.\n\nThe website emphasizes responsive design, accessibility, performance, reusable components, and automated testing. Restaurant workflows are implemented as a portfolio concept without operational ordering and booking services.",
-                "fourthItem": "Foil Network is a multifunctional blockchain platform offering services for creating smart contracts and unique NFTs. It provides a decentralized economy and supports cross-blockchain technologies for data storage and ecosystem management.",
+                "fourthItem": "I built a 30-day program for men with React and TypeScript. Users can plan workouts, track habits and see how they feel over time. I also created a 15-screen interactive demo for the website.",
                 "fifthItem": "BM Pravo is a legal platform that provides a wide range of legal services for individuals and legal entities. The site offers professional advice, assistance in drafting and verifying legal documents, as well as representation in court."
             },
             "button": "More detailed"

@@ -57,7 +57,24 @@ function Works({ language }: { language: Language }) {
   const featured = projects[0];
   return <section className="works light-section" id="works" aria-labelledby="works-title"><div className="container"><div className="section-heading"><h2 id="works-title">{pick('Работы', 'Selected projects', language)}</h2><span>05</span></div>
     <article className="featured-project"><Link className="featured-image" to={`/case/${featured.slug}`} aria-label={`${pick('Смотреть кейс', 'View case', language)} ${featured.title}`}><img src={asset(featured.cover)} alt="Advolatum — главная страница магазина" loading="lazy" /></Link><div className="featured-info"><p className="eyebrow">{l(featured.category, language)}</p><h3>{featured.title}</h3><p>{l(featured.description, language)}</p><Link className="button button-white" to={`/case/${featured.slug}`}>{pick('Смотреть кейс', 'View case', language)} <Arrow /></Link></div></article>
-    <div className="project-grid">{projects.slice(1).map((project) => <article className="project-card" key={project.slug}><Link className={`project-cover project-cover--${project.slug}`} to={`/case/${project.slug}`} style={{ backgroundColor: project.accent }} aria-label={`${pick('Смотреть кейс', 'View case', language)} ${project.title}`}><img src={asset(project.cover)} alt={`${project.title} — ${l(project.summary, language)}`} loading="lazy" /></Link><Link className="project-title" to={`/case/${project.slug}`}><h3>{project.title}</h3><Arrow /></Link><p>{l(project.summary, language)}</p><small>{l(project.description, language)}</small></article>)}</div>
+    <div className="project-grid">
+      {projects.slice(1).map((project) => {
+        const casePath = `/case/${project.slug}`;
+        const coverProps = {
+          className: `project-cover project-cover--${project.slug}`,
+          style: { backgroundColor: project.accent },
+          children: <img src={asset(project.cover)} alt={`${project.title} — ${l(project.summary, language)}`} loading="lazy" />,
+        };
+        return <article className="project-card" key={project.slug}>
+          {project.slug === 'peakman'
+            ? <a {...coverProps} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={pick('Открыть сайт PeakMan', 'Visit PeakMan website', language)} />
+            : <Link {...coverProps} to={casePath} aria-label={`${pick('Смотреть кейс', 'View case', language)} ${project.title}`} />}
+          <Link className="project-title" to={casePath}><h3>{project.title}</h3><Arrow /></Link>
+          <p>{l(project.summary, language)}</p>
+          <small>{l(project.description, language)}</small>
+        </article>;
+      })}
+    </div>
   </div></section>;
 }
 
@@ -127,8 +144,14 @@ function Case({ language }: { language: Language }) {
         </a>
       </p>
     )}
-    <div className={`case-image case-image--${project.slug}${project.slug === 'foil-network' ? ' case-image--framed' : ''}`}
-      style={project.slug === 'foil-network' ? { backgroundColor: project.accent } : undefined}>
+    {project.slug === 'peakman' && (
+      <p className="case-live-note">
+        <a href={project.url} target="_blank" rel="noopener noreferrer">
+          {pick('Посмотреть демо на сайте', 'Explore the demo', language)} <Arrow />
+        </a>
+      </p>
+    )}
+    <div className={`case-image case-image--${project.slug}`}>
       <picture>
         {project.slug === 'advolatum' && <source media="(max-width: 700px)" srcSet={asset('/design/05-01.jpeg')} />}
         <img src={asset(project.image)} alt={`${project.title} — ${l(project.summary, language)}`} />

@@ -1502,7 +1502,10 @@ a:hover::after,a:focus-visible::after { width:100% }
 .route-stage--entering { opacity:0; transform:translateY(14px) }
 
 /* Keep each screenshot at its original aspect ratio. */
+.project-cover--peakman, .case-image--peakman,
 .project-cover--primal, .case-image--primal { --preview-ratio: 2304/1280 }
+.project-cover.project-cover--peakman,
+.case-image.case-image--peakman:not(.case-image--framed),
 .project-cover.project-cover--primal,
 .case-image.case-image--primal:not(.case-image--framed),
 .project-cover.project-cover--ink-wok,
@@ -1512,6 +1515,8 @@ a:hover::after,a:focus-visible::after { width:100% }
   padding:0;
   background:transparent;
 }
+.project-cover.project-cover--peakman img,
+.case-image.case-image--peakman img,
 .project-cover.project-cover--primal img,
 .case-image.case-image--primal img,
 .project-cover.project-cover--ink-wok img,
@@ -1521,7 +1526,7 @@ a:hover::after,a:focus-visible::after { width:100% }
   height:100%;
   object-fit:contain;
 }
-.project-cover--primal:after, .project-cover.project-cover--ink-wok:after { content:none }
+.project-cover--peakman:after, .project-cover--primal:after, .project-cover.project-cover--ink-wok:after { content:none }
 .case-project-subtitle { font-size:clamp(20px,3vw,30px); margin:-10px 0 12px }
 .case-project-subtitle + .case-live-note { margin-top:16px }
 .case-project-status { color:#4c5260; margin-bottom:28px; font-size:15px }
@@ -1533,7 +1538,6 @@ a:hover::after,a:focus-visible::after { width:100% }
 
 /* Align each pair of covers on the two-column grid. */
 @media (min-width:701px) {
-  .project-cover.project-cover--foil-network { aspect-ratio:2304/1280 }
   .project-cover.project-cover--bm-pravo {
     height:auto;
     aspect-ratio:2304/1282;
