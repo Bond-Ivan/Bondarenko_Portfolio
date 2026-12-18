@@ -200,7 +200,7 @@ svg.arrow {
 .hero-content {
   position:relative;
   z-index:1;
-  width:min(54%,610px);
+  width:45%;
   padding-top:56px
 }
 .hero-eyebrow {
