@@ -286,7 +286,7 @@ svg.arrow {
   display:grid;
   grid-template-columns:53% 47%;
   min-height:365px;
-  background:#11182c;
+  background:#241314;
   border-radius:4px;
   overflow:hidden;
   color:#fff;
@@ -315,7 +315,7 @@ svg.arrow {
   align-items:flex-start
 }
 .featured-info .eyebrow {
-  color:#b9c3d6
+  color:#ddbd94
 }
 .featured-info h3 {
   font-size:54px;
@@ -1102,7 +1102,7 @@ svg.arrow {
   }
   .featured-info .button {
     background:none;
-    color:#193ec1;
+    color:#811e27;
     padding:0;
     min-height:0;
     margin-top:20px;
