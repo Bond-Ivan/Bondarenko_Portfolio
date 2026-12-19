@@ -42,56 +42,7 @@ export type Project = {
   subtitle?: Localized; status?: Localized; overview?: Localized[]; features?: Localized[]; technologies?: string[];
 };
 export const projects: Project[] = [
-  {
-    slug: 'advolatum',
-    title: 'Advolatum',
-    category: {
-      ru: 'ИНТЕРНЕТ-МАГАЗИН ОДЕЖДЫ',
-      en: 'ONLINE CLOTHING STORE',
-      zh: '服装电商',
-    },
-    summary: {
-      ru: 'Интернет-магазин одежды',
-      en: 'Online clothing store',
-      zh: '在线服装商城',
-    },
-    description: {
-      ru: 'Магазин одежды, где можно рассмотреть образы из коллекции «Соцветие», подобрать вещи и собрать заказ.',
-      en: 'Explore looks from the collection, choose individual pieces and put together an order.',
-      zh: '从「花序」系列的整套穿搭中挑选单品，搭配出自己喜欢的造型并提交订单。',
-    },
-    cover: '/design/01-02.jpeg',
-    image: '/design/04-01.jpeg',
-    accent: '#193ec1',
-    url: 'https://bond-ivan.github.io/Advolatum/',
-    overview: [
-      {
-        ru: 'Фотографии коллекции «Соцветие» показывают, как вещи смотрятся вместе. Здесь можно присмотреть целый образ, от плаща до сумки. А если нужна конкретная вещь, её удобнее искать сразу в каталоге.',
-        en: 'There are two ways to explore the collection. Browse the lookbook to see how the pieces work together, or head straight to the catalogue if you already have a particular coat or colour in mind.',
-        zh: '顾客可以先翻看「花序」系列的造型大片，看看不同单品如何搭配。如果已经想好要找某种颜色的风衣，也可以直接进入商品目录。',
-      },
-      {
-        ru: 'У каждой заявки есть этап согласования с магазином. Покупатель указывает размер и желаемый цвет каждой вещи, а магазин проверяет наличие и согласовывает доставку и оплату. Важно было объяснить этот порядок ещё на странице товара.',
-        en: 'Advolatum takes orders by request. Shoppers specify a size and preferred colour for each piece. The store then checks availability and arranges delivery and payment. I made that process clear on the product page, before shoppers add anything to their cart.',
-        zh: '在 Advolatum，顾客先提交订购申请。顾客为每件商品选择尺码和心仪的颜色，店家核实库存后再与顾客商定配送和付款方式。商品详情页就说明了整个流程，方便顾客提前了解。',
-      },
-    ],
-    task: {
-      ru: 'Сохранить стиль модной съёмки и при этом помочь покупателю принять решение. Рядом с фотографиями должны быть видны цена и варианты изделия, а перед отправкой заявки — полная стоимость с доставкой.',
-      en: 'Give the photography room to tell the story of the collection while keeping buying decisions simple. Shoppers should see the price and available options alongside each piece, then review the total including delivery before sending a request.',
-      zh: '让系列摄影充分展现品牌风格，同时方便顾客做决定。商品照片旁要清楚列出价格和款式选项，提交订单前还要能核对含运费的总价。',
-    },
-    work: {
-      ru: 'Я связал страницы коллекции, каталог и корзину. В карточке товара добавил подсказку для тех, кто пропустил выбор размера. В корзине можно изменить количество вещей и сразу увидеть новую сумму. Если заявку не удалось отправить, выбранные товары сохраняются.',
-      en: 'I connected the collection pages, catalogue and cart. I added a prompt on the product page for shoppers who skip the size selection. The cart recalculates the total as quantities change and keeps the selected items if the request fails to send.',
-      zh: '我把系列展示页、商品目录和购物车串联起来。顾客忘选尺码时，商品页会给出提示。调整购物车里的数量后，总价会即时更新。即使订单提交失败，选好的商品也会保留。',
-    },
-    result: {
-      ru: 'Покупатель может собрать целый образ и отправить одну заявку на все вещи. Магазин получает список моделей с размерами, цветами и количеством, а также контакты покупателя. При первом звонке уже можно обсудить наличие и доставку.',
-      en: 'Shoppers can order a complete outfit in a single request. The store receives the style, size, colour and quantity of every item along with the customer’s contact details. The first call can go straight to availability and delivery.',
-      zh: '顾客可以一次提交整套搭配的订购需求。店家收到的清单列明了每件商品的款式、尺码、颜色和数量，并附有顾客的联系方式。第一次联系时，双方就可以直接确认库存和配送安排。',
-    },
-  },
+  {"slug": "ink-wok", "title": "INK & WOK", "category": {"ru": "Ресторан и электронная коммерция", "en": "Restaurant & E-commerce", "zh": "餐饮与电商"}, "description": {"ru": "Меню ресторана современной китайской кухни на трёх языках. Гости могут собрать заказ, выбрать доставку или самовывоз и заполнить заявку на бронирование столика.", "en": "A trilingual website for a contemporary Chinese restaurant, with a 42-item menu, delivery and pickup options at checkout, and a table reservation form.", "zh": "现代中餐厅的三语网站，菜单涵盖 42 款菜品和饮品。顾客可以在结算时选择外送或自取，也可以填写订座表单。"}, "summary": {"ru": "Сайт премиального ресторана", "en": "Premium Restaurant Website", "zh": "高端餐厅网站"}, "subtitle": {"ru": "Сайт премиального ресторана", "en": "Premium Restaurant Website", "zh": "高端餐厅网站"}, "status": {"ru": "Завершён", "en": "Completed", "zh": "已完成"}, "cover": "/img/ink-wok-zh.webp", "image": "/img/ink-wok-zh.webp", "accent": "#100c0c", "url": "https://inkwok.com", "task": {"ru": "Объединить меню, оформление заказа и бронирование столика на одном сайте. Дать гостям возможность переключать язык без потери выбранных блюд.", "en": "Bring the menu, checkout and table reservations together on one site and let guests switch languages without losing their cart.", "zh": "将菜单、结算和订座整合到同一个网站，确保顾客切换语言时保留购物车中的菜品。"}, "work": {"ru": "Разработал интерфейс на Next.js и React, настроил поиск и фильтры, собрал пошаговую форму заказа и календарь бронирования. Реализовал API и покрыл ключевые сценарии тестами в Vitest и Playwright.", "en": "I built the interface in Next.js and React, implemented menu search and filters, and developed the checkout steps and reservation calendar. I built the API and tested the main flows with Vitest and Playwright.", "zh": "我使用 Next.js 和 React 开发了界面，实现了菜单搜索与筛选、分步结算和订座日历，编写了 API，并使用 Vitest 和 Playwright 测试核心流程。"}, "result": {"ru": "Запустил inkwok.com на китайском, английском и русском языках. От выбора доставки или самовывоза до проверки состава и суммы заказа — четыре шага. При смене языка сохраняются текущая страница и содержимое корзины.", "en": "I launched inkwok.com in Chinese, English and Russian. Checkout takes four steps, from choosing delivery or pickup to reviewing the items and total. Switching languages keeps guests on the same page with their cart intact.", "zh": "inkwok.com 已上线，支持中文、英文和俄文。结算分为四步，从选择外送或自取到核对菜品和金额。切换语言时，顾客仍停留在当前页面，购物车内容也会保留。"}, "overview": [{"ru": "INK & WOK — сайт ресторана современной китайской кухни. Гость может собрать заказ с доставкой или самовывозом либо выбрать дату, время и количество гостей для бронирования столика.", "en": "INK & WOK is a website for a contemporary Chinese restaurant. Guests can build a delivery or pickup order, or choose a date, time and party size for a table reservation.", "zh": "INK & WOK 是一个现代中餐厅网站。顾客可以挑选菜品并选择外送或自取，也可以在订座时选择日期、时间和用餐人数。"}, {"ru": "В меню 42 позиции. Фильтры помогают найти острые и вегетарианские блюда. В карточках можно проверить состав, аллергены и степень остроты. Корзина сохраняет выбор между визитами. Обе формы учитывают часовой пояс Гонконга (UTC+8).", "en": "The menu features 42 dishes and drinks. Guests can filter for spicy or vegetarian options and check ingredients, allergens and heat levels before adding a dish. The cart persists between visits. Checkout and reservations both use Hong Kong local time.", "zh": "菜单包含 42 款菜品和饮品。顾客可筛选辣味菜品或素食，查看食材、过敏原和辣度。再次访问时，购物车会保留已选菜品。取餐和订座时间均以香港当地时间为准。"}, {"ru": "Спроектировал схему базы данных PostgreSQL для Supabase с отдельными таблицами для заказов, бронирований и сообщений гостей. В правилах доступа разрешил работу с этими данными только через сервер. Сервер проверяет данные форм и пересчитывает сумму заказа по ценам из меню.", "en": "I designed a PostgreSQL schema in Supabase for orders, reservations and guest messages, with database permissions that restrict direct access to the tables. The server validates form submissions and recalculates order totals using menu prices.", "zh": "我为订单、订座申请和顾客留言设计了 Supabase 上的 PostgreSQL 数据库表结构，并通过数据库权限限制客户端直接访问。服务端校验表单数据，并按菜单价格重新计算订单金额。"}], "features": [{"ru": "Интерактивный каталог из 42 блюд и напитков", "en": "Interactive catalog with 42 dishes and beverages", "zh": "互动菜单，含 42 款菜品和饮品"}, {"ru": "Расширенный поиск и фильтрация", "en": "Advanced search and filtering", "zh": "高级搜索与筛选"}, {"ru": "Корзина с сохранением выбранных блюд", "en": "Persistent shopping cart", "zh": "购物车内容自动保存"}, {"ru": "Оформление заказа в четыре шага", "en": "Four-step checkout flow", "zh": "四步结算流程"}, {"ru": "Выбор даты и времени для компании от 1 до 8 гостей", "en": "Reservation date and time selection for parties of 1–8", "zh": "支持 1 至 8 人选择订座日期和时间"}, {"ru": "Три языка: ZH / EN / RU", "en": "Multilingual support (ZH / EN / RU)", "zh": "中文、英文和俄文三种语言"}, {"ru": "Авторские анимации и переходы между страницами", "en": "Custom animations and page transitions", "zh": "自定义动画和页面过渡"}, {"ru": "Адаптивный интерфейс для всех устройств", "en": "Fully responsive design", "zh": "适配手机、平板和桌面设备"}, {"ru": "Серверная проверка данных и пересчёт суммы заказа", "en": "Server-side validation and order total calculation", "zh": "服务端数据校验与订单金额计算"}, {"ru": "SEO-оптимизация", "en": "SEO optimization", "zh": "搜索引擎优化（SEO）"}, {"ru": "Доступность интерфейса", "en": "Accessibility", "zh": "无障碍访问"}, {"ru": "Автоматизированные модульные и E2E-тесты", "en": "Automated unit and E2E testing", "zh": "自动化单元测试和端到端测试"}], "technologies": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "next-intl", "Zod", "PostgreSQL", "Supabase", "Vitest", "Playwright"]},
   {
     slug: 'bm-pravo',
     title: 'BM Pravo',
@@ -142,7 +93,56 @@ export const projects: Project[] = [
       zh: '首次咨询前，客户就能了解律师可以提供哪些帮助，提前整理好要问的问题。客户可以直接拨打电话，通过 Telegram 或 WhatsApp 联系团队，也可以填写简短的表单，预约电话回访。',
     },
   },
-  {"slug": "ink-wok", "title": "INK & WOK", "category": {"ru": "Ресторан и электронная коммерция", "en": "Restaurant & E-commerce", "zh": "餐饮与电商"}, "description": {"ru": "Меню ресторана современной китайской кухни на трёх языках. Гости могут собрать заказ, выбрать доставку или самовывоз и заполнить заявку на бронирование столика.", "en": "A trilingual website for a contemporary Chinese restaurant, with a 42-item menu, delivery and pickup options at checkout, and a table reservation form.", "zh": "现代中餐厅的三语网站，菜单涵盖 42 款菜品和饮品。顾客可以在结算时选择外送或自取，也可以填写订座表单。"}, "summary": {"ru": "Сайт премиального ресторана", "en": "Premium Restaurant Website", "zh": "高端餐厅网站"}, "subtitle": {"ru": "Сайт премиального ресторана", "en": "Premium Restaurant Website", "zh": "高端餐厅网站"}, "status": {"ru": "Завершён", "en": "Completed", "zh": "已完成"}, "cover": "/img/ink-wok-zh.webp", "image": "/img/ink-wok-zh.webp", "accent": "#100c0c", "url": "https://inkwok.com", "task": {"ru": "Объединить меню, оформление заказа и бронирование столика на одном сайте. Дать гостям возможность переключать язык без потери выбранных блюд.", "en": "Bring the menu, checkout and table reservations together on one site and let guests switch languages without losing their cart.", "zh": "将菜单、结算和订座整合到同一个网站，确保顾客切换语言时保留购物车中的菜品。"}, "work": {"ru": "Разработал интерфейс на Next.js и React, настроил поиск и фильтры, собрал пошаговую форму заказа и календарь бронирования. Реализовал API и покрыл ключевые сценарии тестами в Vitest и Playwright.", "en": "I built the interface in Next.js and React, implemented menu search and filters, and developed the checkout steps and reservation calendar. I built the API and tested the main flows with Vitest and Playwright.", "zh": "我使用 Next.js 和 React 开发了界面，实现了菜单搜索与筛选、分步结算和订座日历，编写了 API，并使用 Vitest 和 Playwright 测试核心流程。"}, "result": {"ru": "Запустил inkwok.com на китайском, английском и русском языках. От выбора доставки или самовывоза до проверки состава и суммы заказа — четыре шага. При смене языка сохраняются текущая страница и содержимое корзины.", "en": "I launched inkwok.com in Chinese, English and Russian. Checkout takes four steps, from choosing delivery or pickup to reviewing the items and total. Switching languages keeps guests on the same page with their cart intact.", "zh": "inkwok.com 已上线，支持中文、英文和俄文。结算分为四步，从选择外送或自取到核对菜品和金额。切换语言时，顾客仍停留在当前页面，购物车内容也会保留。"}, "overview": [{"ru": "INK & WOK — сайт ресторана современной китайской кухни. Гость может собрать заказ с доставкой или самовывозом либо выбрать дату, время и количество гостей для бронирования столика.", "en": "INK & WOK is a website for a contemporary Chinese restaurant. Guests can build a delivery or pickup order, or choose a date, time and party size for a table reservation.", "zh": "INK & WOK 是一个现代中餐厅网站。顾客可以挑选菜品并选择外送或自取，也可以在订座时选择日期、时间和用餐人数。"}, {"ru": "В меню 42 позиции. Фильтры помогают найти острые и вегетарианские блюда. В карточках можно проверить состав, аллергены и степень остроты. Корзина сохраняет выбор между визитами. Обе формы учитывают часовой пояс Гонконга (UTC+8).", "en": "The menu features 42 dishes and drinks. Guests can filter for spicy or vegetarian options and check ingredients, allergens and heat levels before adding a dish. The cart persists between visits. Checkout and reservations both use Hong Kong local time.", "zh": "菜单包含 42 款菜品和饮品。顾客可筛选辣味菜品或素食，查看食材、过敏原和辣度。再次访问时，购物车会保留已选菜品。取餐和订座时间均以香港当地时间为准。"}, {"ru": "Спроектировал схему базы данных PostgreSQL для Supabase с отдельными таблицами для заказов, бронирований и сообщений гостей. В правилах доступа разрешил работу с этими данными только через сервер. Сервер проверяет данные форм и пересчитывает сумму заказа по ценам из меню.", "en": "I designed a PostgreSQL schema in Supabase for orders, reservations and guest messages, with database permissions that restrict direct access to the tables. The server validates form submissions and recalculates order totals using menu prices.", "zh": "我为订单、订座申请和顾客留言设计了 Supabase 上的 PostgreSQL 数据库表结构，并通过数据库权限限制客户端直接访问。服务端校验表单数据，并按菜单价格重新计算订单金额。"}], "features": [{"ru": "Интерактивный каталог из 42 блюд и напитков", "en": "Interactive catalog with 42 dishes and beverages", "zh": "互动菜单，含 42 款菜品和饮品"}, {"ru": "Расширенный поиск и фильтрация", "en": "Advanced search and filtering", "zh": "高级搜索与筛选"}, {"ru": "Корзина с сохранением выбранных блюд", "en": "Persistent shopping cart", "zh": "购物车内容自动保存"}, {"ru": "Оформление заказа в четыре шага", "en": "Four-step checkout flow", "zh": "四步结算流程"}, {"ru": "Выбор даты и времени для компании от 1 до 8 гостей", "en": "Reservation date and time selection for parties of 1–8", "zh": "支持 1 至 8 人选择订座日期和时间"}, {"ru": "Три языка: ZH / EN / RU", "en": "Multilingual support (ZH / EN / RU)", "zh": "中文、英文和俄文三种语言"}, {"ru": "Авторские анимации и переходы между страницами", "en": "Custom animations and page transitions", "zh": "自定义动画和页面过渡"}, {"ru": "Адаптивный интерфейс для всех устройств", "en": "Fully responsive design", "zh": "适配手机、平板和桌面设备"}, {"ru": "Серверная проверка данных и пересчёт суммы заказа", "en": "Server-side validation and order total calculation", "zh": "服务端数据校验与订单金额计算"}, {"ru": "SEO-оптимизация", "en": "SEO optimization", "zh": "搜索引擎优化（SEO）"}, {"ru": "Доступность интерфейса", "en": "Accessibility", "zh": "无障碍访问"}, {"ru": "Автоматизированные модульные и E2E-тесты", "en": "Automated unit and E2E testing", "zh": "自动化单元测试和端到端测试"}], "technologies": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "next-intl", "Zod", "PostgreSQL", "Supabase", "Vitest", "Playwright"]},
+  {
+    slug: 'advolatum',
+    title: 'Advolatum',
+    category: {
+      ru: 'ИНТЕРНЕТ-МАГАЗИН ОДЕЖДЫ',
+      en: 'ONLINE CLOTHING STORE',
+      zh: '服装电商',
+    },
+    summary: {
+      ru: 'Интернет-магазин одежды',
+      en: 'Online clothing store',
+      zh: '在线服装商城',
+    },
+    description: {
+      ru: 'Магазин одежды, где можно рассмотреть образы из коллекции «Соцветие», подобрать вещи и собрать заказ.',
+      en: 'Explore looks from the collection, choose individual pieces and put together an order.',
+      zh: '从「花序」系列的整套穿搭中挑选单品，搭配出自己喜欢的造型并提交订单。',
+    },
+    cover: '/design/01-02.jpeg',
+    image: '/design/04-01.jpeg',
+    accent: '#0e1219',
+    url: 'https://bond-ivan.github.io/Advolatum/',
+    overview: [
+      {
+        ru: 'Фотографии коллекции «Соцветие» показывают, как вещи смотрятся вместе. Здесь можно присмотреть целый образ, от плаща до сумки. А если нужна конкретная вещь, её удобнее искать сразу в каталоге.',
+        en: 'There are two ways to explore the collection. Browse the lookbook to see how the pieces work together, or head straight to the catalogue if you already have a particular coat or colour in mind.',
+        zh: '顾客可以先翻看「花序」系列的造型大片，看看不同单品如何搭配。如果已经想好要找某种颜色的风衣，也可以直接进入商品目录。',
+      },
+      {
+        ru: 'У каждой заявки есть этап согласования с магазином. Покупатель указывает размер и желаемый цвет каждой вещи, а магазин проверяет наличие и согласовывает доставку и оплату. Важно было объяснить этот порядок ещё на странице товара.',
+        en: 'Advolatum takes orders by request. Shoppers specify a size and preferred colour for each piece. The store then checks availability and arranges delivery and payment. I made that process clear on the product page, before shoppers add anything to their cart.',
+        zh: '在 Advolatum，顾客先提交订购申请。顾客为每件商品选择尺码和心仪的颜色，店家核实库存后再与顾客商定配送和付款方式。商品详情页就说明了整个流程，方便顾客提前了解。',
+      },
+    ],
+    task: {
+      ru: 'Сохранить стиль модной съёмки и при этом помочь покупателю принять решение. Рядом с фотографиями должны быть видны цена и варианты изделия, а перед отправкой заявки — полная стоимость с доставкой.',
+      en: 'Give the photography room to tell the story of the collection while keeping buying decisions simple. Shoppers should see the price and available options alongside each piece, then review the total including delivery before sending a request.',
+      zh: '让系列摄影充分展现品牌风格，同时方便顾客做决定。商品照片旁要清楚列出价格和款式选项，提交订单前还要能核对含运费的总价。',
+    },
+    work: {
+      ru: 'Я связал страницы коллекции, каталог и корзину. В карточке товара добавил подсказку для тех, кто пропустил выбор размера. В корзине можно изменить количество вещей и сразу увидеть новую сумму. Если заявку не удалось отправить, выбранные товары сохраняются.',
+      en: 'I connected the collection pages, catalogue and cart. I added a prompt on the product page for shoppers who skip the size selection. The cart recalculates the total as quantities change and keeps the selected items if the request fails to send.',
+      zh: '我把系列展示页、商品目录和购物车串联起来。顾客忘选尺码时，商品页会给出提示。调整购物车里的数量后，总价会即时更新。即使订单提交失败，选好的商品也会保留。',
+    },
+    result: {
+      ru: 'Покупатель может собрать целый образ и отправить одну заявку на все вещи. Магазин получает список моделей с размерами, цветами и количеством, а также контакты покупателя. При первом звонке уже можно обсудить наличие и доставку.',
+      en: 'Shoppers can order a complete outfit in a single request. The store receives the style, size, colour and quantity of every item along with the customer’s contact details. The first call can go straight to availability and delivery.',
+      zh: '顾客可以一次提交整套搭配的订购需求。店家收到的清单列明了每件商品的款式、尺码、颜色和数量，并附有顾客的联系方式。第一次联系时，双方就可以直接确认库存和配送安排。',
+    },
+  },
   {
     slug: 'peakman',
     title: 'PeakMan',
