@@ -128,9 +128,7 @@ function ProjectCard({ project, language }: { project: Project; language: Langua
   };
 
   return <article className="project-card" ref={card} onFocus={() => setLoadCover(true)}>
-    {project.slug === 'peakman'
-      ? <a {...coverProps} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={pick('Открыть сайт PeakMan', 'Visit PeakMan website', '访问 PeakMan 网站', language)} />
-      : <Link {...coverProps} to={casePath} aria-label={label} />}
+    <Link {...coverProps} to={casePath} aria-label={label} />
     <Link className="project-title" to={casePath} aria-label={label}><h3>{project.title}</h3><Arrow /></Link>
     <p>{l(project.summary, language)}</p>
     <small>{l(project.description, language)}</small>
@@ -257,18 +255,20 @@ function Home({ language }: { language: Language }) { return <main><Hero languag
 function Case({ language }: { language: Language }) {
   const { slug } = useParams(); const project: Project | undefined = projects.find((item) => item.slug === slug);
   if (!project) return <main className="light-section missing"><div className="container"><LineHeading as="h1">{pick('Кейс не найден', 'Case not found', '未找到该案例', language)}</LineHeading><Link to="/?section=works">{pick('Все работы', 'All work', '全部作品', language)}</Link></div></main>;
-  return <main className="case-page light-section"><div className="container"><Link className="back-link" to="/?section=works">{pick('Все работы', 'All work', '全部作品', language)}</Link><p className="eyebrow case-eyebrow">{l(project.category, language)}</p><LineHeading as="h1">{project.title}</LineHeading>{project.subtitle && <p className="case-project-subtitle">{l(project.subtitle, language)}</p>}{project.status && <p className="case-project-status">{pick('Статус: ', 'Status: ', '状态：', language)}{l(project.status, language)}</p>}{project.slug === 'bm-pravo' && <p className="case-live-note">{pick('Коммерческий проект', 'Commercial project', '商业项目', language)}<span aria-hidden="true">·</span><a href={project.url} target="_blank" rel="noopener noreferrer">{pick('Посмотреть опубликованную версию', 'View the published site', '访问已上线的网站', language)} (HTTP) <Arrow /></a></p>}
+  return <main className="case-page light-section"><div className="container"><Link className="back-link" to="/?section=works">{pick('Все работы', 'All work', '全部作品', language)}</Link><p className="eyebrow case-eyebrow">{l(project.category, language)}</p><LineHeading as="h1">{project.title}</LineHeading>{project.subtitle && <p className="case-project-subtitle">{l(project.subtitle, language)}</p>}{project.status && <p className="case-project-status">{pick('Статус: ', 'Status: ', '状态：', language)}{l(project.status, language)}</p>}
+    {['bm-pravo', 'ink-wok', 'peakman'].includes(project.slug) && (
+      <p className={project.slug === 'bm-pravo' ? 'case-live-note' : 'case-live-note case-live-note--responsive'}>
+        {pick('Коммерческий проект', 'Commercial project', '商业项目', language)}
+        <span aria-hidden="true">·</span>
+        <a href={project.url} target="_blank" rel="noopener noreferrer">
+          {pick('Посмотреть опубликованную версию', 'View the published site', '访问已上线的网站', language)}{project.url.startsWith('http:') && ' (HTTP)'} <Arrow />
+        </a>
+      </p>
+    )}
     {project.slug === 'primal' && (
       <p className="case-live-note">
         <a href={project.url} target="_blank" rel="noopener noreferrer">
           {pick('Начать экспедицию', 'Begin expedition', '开始探险', language)} <Arrow />
-        </a>
-      </p>
-    )}
-    {project.slug === 'peakman' && (
-      <p className="case-live-note">
-        <a href={project.url} target="_blank" rel="noopener noreferrer">
-          {pick('Перейти на сайт PeakMan', 'Visit PeakMan', '访问 PeakMan 网站', language)} <Arrow />
         </a>
       </p>
     )}

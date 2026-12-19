@@ -1408,6 +1408,11 @@ svg.arrow {
   color:#193ec1;
   font-weight:600;
 }
+@media (max-width:540px) {
+  .case-live-note--responsive { flex-direction:column; align-items:flex-start }
+  .case-live-note--responsive > span { display:none }
+  .case-live-note--responsive a { display:inline-flex; align-items:center; gap:4px; letter-spacing:-.015em }
+}
 .case-image--bm-pravo,
 .case-image--bm-pravo:not(.case-image--framed) {
   height:auto;

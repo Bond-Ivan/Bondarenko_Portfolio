@@ -179,14 +179,14 @@ export const projects: Project[] = [
     ],
     technologies: ['React', 'TypeScript', 'Telegram Mini Apps', 'Supabase'],
     task: {
-      ru: 'Помочь участнику следовать плану, даже если на проверку заданий есть всего минута. Утром важно быстро понять, что запланировано, днём — отметить сделанное, а вечером — увидеть, что осталось, и подвести итоги.',
-      en: 'Design the programme around brief visits throughout the day. In the morning, participants need to see the plan at a glance. Later they can tick off tasks as they go, then check what is left and reflect on the day in the evening.',
-      zh: '让用户在一天中随时打开小程序，用很短的时间完成眼前的事。早上快速浏览计划，白天随手勾选已完成的任务，晚上查看剩余事项并回顾当天的状态。',
+      ru: 'Показать будущему участнику, как проходит обычный день программы, ещё до запуска приложения. В самом Telegram важно было сделать так, чтобы за минуту можно было проверить план, отметить выполненные задания и вернуться к своим делам.',
+      en: 'Show prospective participants what a typical day looks like before they open the app. In Telegram, they should be able to check the plan, tick off completed tasks and get back to their day in under a minute.',
+      zh: '让用户在打开小程序之前就能了解一天的训练安排。进入 Telegram 后，用户应能在一分钟内查看当天的计划并勾选已完成的任务。',
     },
     work: {
-      ru: 'Я вынес план на сегодня на главный экран, связал задания с календарём и добавил графики сна и уровня энергии. Настроил синхронизацию между устройствами, чтобы участник мог начать тренировку с телефона и позже открыть свои записи на компьютере.',
-      en: 'I put today’s plan on the home screen, linked tasks to the calendar and turned sleep and energy ratings into charts. I also synced progress across devices so participants can start on a phone and review their entries later on a computer through Telegram.',
-      zh: '我把当天的计划放在首页，将任务与日历关联起来，并把睡眠和精力评分绘成趋势图。我还实现了跨设备进度同步，用户可以在手机上开始训练，稍后在电脑端打开 Telegram 查看记录。',
+      ru: 'Я разработал мини-приложение и промосайт на русском и английском языках. На сайте можно полистать экраны приложения, заглянуть в календарь и посмотреть пример тренировки. Кнопка запуска открывает PeakMan в Telegram. В приложении я вынес план дня на главный экран, связал задания с календарём и добавил графики сна и уровня энергии.',
+      en: 'I built the Telegram mini app and a promotional website in Russian and English. Visitors can swipe through the app screens, explore the calendar and preview a workout before opening PeakMan in Telegram. In the app, I put today’s plan on the home screen, linked tasks to the calendar and added charts for sleep and energy levels.',
+      zh: '我开发了 Telegram 小程序和配套网站，提供俄语和英语版本。访客可以在网站上浏览小程序界面、查看日历和训练示例，再一键进入 Telegram 中的 PeakMan。我把当天的计划放在小程序首页，将任务与日历关联起来，并用图表展示睡眠质量和精力的变化。',
     },
     result: {
       ru: 'В конце месяца PeakMan показывает рядом две оценки самочувствия — до программы и после неё. В календаре можно проверить, в какие дни удалось выполнить план, а на графиках проследить, как менялись качество сна и уровень энергии. Так участнику проще решить, какие привычки сохранить после программы.',
