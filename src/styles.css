@@ -277,7 +277,7 @@ svg.arrow {
   font-weight:700;
   letter-spacing:-.035em
 }
-.section-heading span {
+.section-heading > span {
   font-size:21px;
   color:#4c5260;
   padding-top:29px
@@ -746,7 +746,7 @@ svg.arrow {
   font-weight:700;
   margin-bottom:9px
 }
-.resume-head span { color:#626b7a; font-size:16px }
+.resume-head > div > span { color:#626b7a; font-size:16px }
 .resume-head .button { flex:none; min-width:220px }
 .download-error { max-width:280px; margin-top:12px; color:#a42626; font-size:14px; line-height:1.4 }
 .download-error a { color:inherit; text-decoration:underline }
@@ -1067,7 +1067,7 @@ svg.arrow {
   .section-heading h2 {
     font-size:clamp(40px,12vw,54px)
   }
-  .section-heading span {
+  .section-heading > span {
     padding-top:15px
   }
   .featured-project {
@@ -1163,7 +1163,7 @@ svg.arrow {
     font-size:12px
   }
   .about-heading h2 {
-    font-size:40px;
+    font-size:clamp(35px, 11vw, 40px);
     margin:28px 0 0
   }
   .about-copy p {
@@ -1184,6 +1184,7 @@ svg.arrow {
     max-width:350px;
     margin-bottom:35px
   }
+  .experience h2:lang(ru) { font-size:clamp(32px,9vw,46px) }
   .experience-row {
     display:flex;
     flex-direction:column;
@@ -1633,6 +1634,25 @@ a:hover::after,a:focus-visible::after { width:100% }
 
 /* Only animate arriving blocks. Print and reduced motion use the final layout. */
 @media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes reveal-heading-line {
+    from { clip-path:inset(0 0 100%); transform:translateY(36%) }
+    to { clip-path:inset(-15%); transform:translateY(0) }
+  }
+  .line-heading > span {
+    display:inline-block;
+    vertical-align:top;
+    max-width:100%;
+  }
+  h1.line-heading > span,
+  .reveal-in.line-heading > span,
+  .reveal-in .line-heading > span {
+    animation:reveal-heading-line 880ms cubic-bezier(.22,.75,.22,1) calc(var(--line, 0) * 120ms) backwards;
+  }
+  .reveal-in.line-heading > span,
+  .reveal-in .line-heading > span {
+    animation-duration:720ms;
+    animation-delay:calc(var(--reveal-delay, 0ms) + var(--line, 0) * 95ms);
+  }
   @keyframes reveal-block {
     from { opacity:0; translate:0 var(--reveal-distance, 40px) }
     to { opacity:1; translate:0 0 }
@@ -1645,8 +1665,10 @@ a:hover::after,a:focus-visible::after { width:100% }
     opacity:0;
     pointer-events:none;
   }
-  .reveal-in {
-    animation:reveal-block 820ms cubic-bezier(.22,.68,.26,1) var(--reveal-delay, 0ms) backwards;
+  /* Move the accompanying labels separately, never translate a title twice. */
+  .reveal-in:not(:where(.line-heading,.section-heading,.about-heading,.contacts-copy)),
+  .reveal-in:is(.section-heading,.about-heading,.contacts-copy) > :not(.line-heading) {
+    animation:reveal-block var(--block-duration, 820ms) cubic-bezier(.22,.68,.26,1) var(--reveal-delay, 0ms) backwards;
   }
   .reveal-in:is(.stack-row,.cv-detail) {
     --reveal-distance:22px;
@@ -1658,7 +1680,7 @@ a:hover::after,a:focus-visible::after { width:100% }
   }
   .reveal-in:focus-within { opacity:1!important; translate:none!important }
   @media (max-width:700px) {
-    .reveal-in { --reveal-distance:30px; animation-duration:720ms }
+    .reveal-in { --reveal-distance:30px; --block-duration:720ms }
   }
   @media (min-width:701px) {
     .project-card:nth-child(even) { --reveal-delay:85ms }
