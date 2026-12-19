@@ -5,6 +5,7 @@ import heroSmall from './assets/hero-vinyl-small.webp';
 import heroLarge from './assets/hero-vinyl-cutout.webp';
 import resumeData from './resumeData.json';
 import { useScrollReveal } from './useScrollReveal';
+import { rememberScrollPosition, getReloadPosition, restoreAfterLayout } from './scrollPosition';
 
 const base = import.meta.env.BASE_URL;
 const asset = (path: string) => `${base}${path.replace(/^\//, '')}`;
@@ -381,6 +382,11 @@ function AnimatedRoutes({ language }: { language: Language }) {
   const stage = useScrollReveal(shown.pathname);
 
   useEffect(() => {
+    window.addEventListener('pagehide', rememberScrollPosition);
+    return () => window.removeEventListener('pagehide', rememberScrollPosition);
+  }, []);
+
+  useEffect(() => {
     if (location.pathname === shown.pathname) {
       setPhase((current) => current === 'leaving' ? 'idle' : current);
       if (location.key !== shown.key || location.search !== shown.search) setShown(location);
@@ -401,6 +407,18 @@ function AnimatedRoutes({ language }: { language: Language }) {
   }, [location, shown.pathname, shown.search, shown.key]);
 
   useLayoutEffect(() => {
+    const scrollY = previousPath.current === null ? getReloadPosition(shown.key) : null;
+    if (scrollY !== null) {
+      let cancelRestore: (() => void) | undefined;
+      const frame = requestAnimationFrame(() => {
+        previousPath.current = shown.pathname;
+        cancelRestore = restoreAfterLayout(scrollY);
+      });
+      return () => {
+        cancelAnimationFrame(frame);
+        cancelRestore?.();
+      };
+    }
     const section = new URLSearchParams(shown.search).get('section');
     const onHome = shown.pathname === '/';
     const target = onHome && section && content.nav.some(item => item.id === section)
