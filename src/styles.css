@@ -1650,25 +1650,32 @@ a:hover::after,a:focus-visible::after { width:100% }
 /* Only animate arriving blocks. Print and reduced motion use the final layout. */
 @media screen and (prefers-reduced-motion: no-preference) {
   @keyframes reveal-block {
-    from { opacity:0; translate:0 var(--reveal-distance, 24px) }
+    from { opacity:0; translate:0 var(--reveal-distance, 40px) }
     to { opacity:1; translate:0 0 }
   }
   @keyframes settle-cover {
-    from { scale:1.045 }
+    from { scale:1.065 }
     to { scale:1 }
   }
+  .reveal-pending:not(:focus-within) {
+    opacity:0;
+    pointer-events:none;
+  }
   .reveal-in {
-    animation:reveal-block 560ms cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms) backwards;
+    animation:reveal-block 820ms cubic-bezier(.22,.68,.26,1) var(--reveal-delay, 0ms) backwards;
   }
   .reveal-in:is(.stack-row,.cv-detail) {
-    --reveal-distance:14px;
-    animation-duration:420ms;
+    --reveal-distance:22px;
+    animation-duration:620ms;
   }
   .reveal-in :is(.project-cover,.featured-image) img,
   .portrait.reveal-in img {
-    animation:settle-cover 760ms cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms) backwards;
+    animation:settle-cover 980ms cubic-bezier(.22,.68,.26,1) var(--reveal-delay, 0ms) backwards;
   }
   .reveal-in:focus-within { opacity:1!important; translate:none!important }
+  @media (max-width:700px) {
+    .reveal-in { --reveal-distance:30px; animation-duration:720ms }
+  }
   @media (min-width:701px) {
     .project-card:nth-child(even) { --reveal-delay:85ms }
   }
