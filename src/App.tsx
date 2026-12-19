@@ -4,6 +4,7 @@ import { content, l, projects, type Language, type Project } from './content';
 import heroSmall from './assets/hero-vinyl-small.webp';
 import heroLarge from './assets/hero-vinyl-cutout.webp';
 import resumeData from './resumeData.json';
+import { useScrollReveal } from './useScrollReveal';
 
 const base = import.meta.env.BASE_URL;
 const asset = (path: string) => `${base}${path.replace(/^\//, '')}`;
@@ -95,33 +96,59 @@ function responsiveCover(path: string, full = false) {
   };
 }
 
+function ProjectCard({ project, language }: { project: Project; language: Language }) {
+  const card = useRef<HTMLElement>(null);
+  const [loadCover, setLoadCover] = useState(() => !window.IntersectionObserver);
+
+  useEffect(() => {
+    if (loadCover || !card.current) return;
+    const load = () => setLoadCover(true);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) load();
+    }, { rootMargin: '420px 0px' });
+    observer.observe(card.current);
+    window.addEventListener('beforeprint', load);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('beforeprint', load);
+    };
+  }, [loadCover]);
+
+  const casePath = `/case/${project.slug}`;
+  const label = `${pick('Смотреть кейс', 'View case', '查看案例', language)} ${project.title}`;
+  const coverProps = {
+    className: `project-cover project-cover--${project.slug}`,
+    style: { backgroundColor: project.accent },
+    children: loadCover && (
+      <img {...responsiveCover(project.cover)} src={asset(project.cover)} loading="lazy" decoding="async"
+        alt={`${project.title} — ${l(project.summary, language)}`} />
+    ),
+  };
+
+  return <article className="project-card" ref={card} onFocus={() => setLoadCover(true)}>
+    {project.slug === 'peakman'
+      ? <a {...coverProps} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={pick('Открыть сайт PeakMan', 'Visit PeakMan website', '访问 PeakMan 网站', language)} />
+      : <Link {...coverProps} to={casePath} aria-label={label} />}
+    <Link className="project-title" to={casePath} aria-label={label}><h3>{project.title}</h3><Arrow /></Link>
+    <p>{l(project.summary, language)}</p>
+    <small>{l(project.description, language)}</small>
+  </article>;
+}
+
 function Works({ language }: { language: Language }) {
   const featured = projects[0];
   return <section className="works light-section" id="works" aria-labelledby="works-title"><div className="container"><div className="section-heading"><h2 id="works-title">{pick('Работы', 'Selected projects', '精选作品', language)}</h2><span>05</span></div>
-    <article className="featured-project"><Link className="featured-image" to={`/case/${featured.slug}`} aria-label={`${pick('Смотреть кейс', 'View case', '查看案例', language)} ${featured.title}`}><img src={asset(featured.cover)} alt={pick('Advolatum — главная страница магазина', 'Advolatum store homepage', 'Advolatum 商城首页', language)} loading="lazy" /></Link><div className="featured-info"><p className="eyebrow">{l(featured.category, language)}</p><h3>{featured.title}</h3><p>{l(featured.description, language)}</p><Link className="button button-white" to={`/case/${featured.slug}`}>{pick('Смотреть кейс', 'View case', '查看案例', language)} <Arrow /></Link></div></article>
+    <article className="featured-project"><Link className="featured-image" to={`/case/${featured.slug}`} aria-label={`${pick('Смотреть кейс', 'View case', '查看案例', language)} ${featured.title}`}><img src={asset(featured.cover)} alt={pick('Advolatum — главная страница магазина', 'Advolatum store homepage', 'Advolatum 商城首页', language)} loading="lazy" decoding="async" /></Link><div className="featured-info"><p className="eyebrow">{l(featured.category, language)}</p><h3>{featured.title}</h3><p>{l(featured.description, language)}</p><Link className="button button-white" to={`/case/${featured.slug}`}>{pick('Смотреть кейс', 'View case', '查看案例', language)} <Arrow /></Link></div></article>
     <div className="project-grid">
-      {projects.slice(1).map((project) => {
-        const casePath = `/case/${project.slug}`;
-        const coverProps = {
-          className: `project-cover project-cover--${project.slug}`,
-          style: { backgroundColor: project.accent },
-          children: <img {...responsiveCover(project.cover)} src={asset(project.cover)} decoding="async" alt={`${project.title} — ${l(project.summary, language)}`} loading="lazy" />,
-        };
-        return <article className="project-card" key={project.slug}>
-          {project.slug === 'peakman'
-            ? <a {...coverProps} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={pick('Открыть сайт PeakMan', 'Visit PeakMan website', '访问 PeakMan 网站', language)} />
-            : <Link {...coverProps} to={casePath} aria-label={`${pick('Смотреть кейс', 'View case', '查看案例', language)} ${project.title}`} />}
-          <Link className="project-title" to={casePath} aria-label={`${pick('Смотреть кейс', 'View case', '查看案例', language)} ${project.title}`}><h3>{project.title}</h3><Arrow /></Link>
-          <p>{l(project.summary, language)}</p>
-          <small>{l(project.description, language)}</small>
-        </article>;
-      })}
+      {projects.slice(1).map(project => (
+        <ProjectCard key={project.slug} project={project} language={language} />
+      ))}
     </div>
   </div></section>;
 }
 
 function About({ language }: { language: Language }) {
-  return <section className="about light-section" id="about" aria-labelledby="about-title"><div className="container about-layout"><picture className="portrait"><source media="(max-width: 700px)" srcSet={asset('/design/02-07.jpeg')} /><img src={asset('/design/01-07.jpeg')} alt={pick('Портрет Ивана Бондаренко', 'Portrait of Ivan Bondarenko', '伊万·邦达连科的照片', language)} loading="lazy" /></picture><div className="about-heading"><p className="eyebrow">{l(content.about.eyebrow, language)}</p><h2 id="about-title">{l(content.name, language)}</h2></div><div className="about-copy"><p className="about-lead">{l(content.about.first, language)}</p><p>{l(content.about.second, language)}</p></div></div></section>;
+  return <section className="about light-section" id="about" aria-labelledby="about-title"><div className="container about-layout"><picture className="portrait"><source media="(max-width: 700px)" srcSet={asset('/design/02-07.jpeg')} /><img src={asset('/design/01-07.jpeg')} alt={pick('Портрет Ивана Бондаренко', 'Portrait of Ivan Bondarenko', '伊万·邦达连科的照片', language)} loading="lazy" decoding="async" /></picture><div className="about-heading"><p className="eyebrow">{l(content.about.eyebrow, language)}</p><h2 id="about-title">{l(content.name, language)}</h2></div><div className="about-copy"><p className="about-lead">{l(content.about.first, language)}</p><p>{l(content.about.second, language)}</p></div></div></section>;
 }
 
 function Experience({ language }: { language: Language }) {
@@ -340,7 +367,7 @@ function Resume({ language }: { language: Language }) {
     <Link className="back-link" to="/">{pick('На главную', 'Home', '返回首页', language)}</Link>
     <div className="resume-head"><div><p className="eyebrow">{pick('РЕЗЮМЕ', 'RESUME', '个人简历', language)}</p><h1>{l(resumeData.name, language)}</h1><p>{l(resumeData.title, language)}</p><span>{l(resumeData.location, language)}</span></div><div><a className="button button-dark" href={pdfUrl} download={pdfName} aria-busy={downloading} onClick={(event) => void downloadResume(event)}>{downloading ? pick('Загрузка…', 'Loading…', '加载中…', language) : pick('Скачать резюме', 'Download resume', '下载简历', language)} <Arrow diagonal={false} /></a>{downloadError && <p className="download-error" role="alert">{pick('Не удалось сохранить файл. Откройте PDF и сохраните его из браузера:', 'Could not save the file. Open the PDF and save it from your browser:', '无法保存文件。请打开 PDF 并通过浏览器保存。', language)} <a href={pdfUrl} target="_blank" rel="noopener noreferrer">PDF <Arrow /></a></p>}</div></div>
     <div className="cv-contact-grid" aria-label={pick('Контакты', 'Contacts', '联系方式', language)}><a href={`mailto:${contacts.email}`}>{contacts.email}</a><a href={contacts.telegramUrl} target="_blank" rel="noopener noreferrer">Telegram&nbsp; {contacts.telegram}</a><a href={contacts.githubUrl} target="_blank" rel="noopener noreferrer">GitHub&nbsp; <Arrow /></a><a href={contacts.portfolioUrl} target="_blank" rel="noopener noreferrer">{pick('Портфолио', 'Portfolio', '作品集', language)}&nbsp; <Arrow /></a></div>
-    <section className="cv-summary" aria-labelledby="cv-summary-title"><div className="cv-summary-copy"><p className="eyebrow">{pick('ПРОФИЛЬ', 'PROFILE', '个人简介', language)}</p><h2 id="cv-summary-title">{pick('Обо мне', 'About me', '关于我', language)}</h2><p>{l(resumeData.summary, language)}</p></div><picture className="cv-portrait"><source media="(max-width: 700px)" srcSet={asset('/design/02-07.jpeg')} /><img src={asset('/design/01-07.jpeg')} alt={pick('Портрет Ивана Бондаренко', 'Portrait of Ivan Bondarenko', '伊万·邦达连科的照片', language)} loading="lazy" /></picture></section>
+    <section className="cv-summary" aria-labelledby="cv-summary-title"><div className="cv-summary-copy"><p className="eyebrow">{pick('ПРОФИЛЬ', 'PROFILE', '个人简介', language)}</p><h2 id="cv-summary-title">{pick('Обо мне', 'About me', '关于我', language)}</h2><p>{l(resumeData.summary, language)}</p></div><picture className="cv-portrait"><source media="(max-width: 700px)" srcSet={asset('/design/02-07.jpeg')} /><img src={asset('/design/01-07.jpeg')} alt={pick('Портрет Ивана Бондаренко', 'Portrait of Ivan Bondarenko', '伊万·邦达连科的照片', language)} loading="lazy" decoding="async" /></picture></section>
     <section className="cv-section" aria-labelledby="cv-experience-title"><div className="cv-section-heading"><p className="eyebrow">01 / {pick('КАРЬЕРА', 'CAREER', '职业发展', language)}</p><h2 id="cv-experience-title">{pick('Опыт работы', 'Experience', '工作经历', language)}</h2></div><div className="cv-experience-list">{resumeData.experience.map((job) => <article className="cv-job" key={job.company.ru}><div className="cv-job-aside"><span>{l(job.period, language)}</span></div><div className="cv-job-main"><h3>{l(job.company, language)}</h3><p className="cv-job-role">{l(job.role, language)}</p><p>{l(job.intro, language)}</p><ul>{job.bullets.map((point) => <li key={point.ru}>{l(point, language)}</li>)}</ul><p className="cv-job-stack"><strong>{pick('Стек:', 'Stack:', '技术栈：', language)}</strong> {job.stack}</p></div></article>)}</div></section>
     <div className="cv-bottom-grid"><section className="cv-section" aria-labelledby="cv-skills-title"><div className="cv-section-heading"><p className="eyebrow">02 / {pick('ИНСТРУМЕНТЫ', 'TOOLKIT', '技术能力', language)}</p><h2 id="cv-skills-title">{pick('Навыки', 'Skills', '专业技能', language)}</h2></div>{resumeData.skills.map((group) => <div className="cv-detail" key={group.label.ru}><h3>{l(group.label, language)}</h3><p>{language === 'zh' && group.itemsZh ? group.itemsZh : group.items}</p></div>)}</section><div><section className="cv-section" aria-labelledby="cv-education-title"><div className="cv-section-heading"><p className="eyebrow">03 / {pick('ОБУЧЕНИЕ', 'EDUCATION', '学习经历', language)}</p><h2 id="cv-education-title">{pick('Образование', 'Education', '教育背景', language)}</h2></div>{resumeData.education.map((item) => <div className="cv-detail" key={item.year}><span className="cv-year">{item.year}</span><h3>{l(item.institution, language)}</h3><p>{l(item.detail, language)}</p></div>)}</section><section className="cv-section cv-extra" aria-labelledby="cv-extra-title"><div className="cv-section-heading"><p className="eyebrow">04 / {pick('ДОПОЛНИТЕЛЬНО', 'ADDITIONAL', '其他信息', language)}</p><h2 id="cv-extra-title">{pick('Языки и условия', 'Languages and availability', '语言与求职意向', language)}</h2></div><p>{resumeData.languages.map((item) => l(item, language)).join(' · ')}</p><p>{l(resumeData.additional, language)}</p></section></div></div>
   </div></main>;
@@ -351,6 +378,7 @@ function AnimatedRoutes({ language }: { language: Language }) {
   const [shown, setShown] = useState(location);
   const [phase, setPhase] = useState<'idle' | 'leaving' | 'entering'>('idle');
   const previousPath = useRef<string | null>(null);
+  const stage = useScrollReveal(shown.pathname);
 
   useEffect(() => {
     if (location.pathname === shown.pathname) {
@@ -403,7 +431,7 @@ function AnimatedRoutes({ language }: { language: Language }) {
       : pick('Иван Бондаренко — фронтенд-разработчик', 'Ivan Bondarenko — Frontend Developer', '伊万·邦达连科｜前端开发工程师', language);
   }, [language, shown.pathname]);
 
-  return <div className={`route-stage route-stage--${phase}`}><Routes location={shown}>
+  return <div ref={stage} className={`route-stage route-stage--${phase}`}><Routes location={shown}>
     <Route path="/" element={<Home language={language} />} />
     <Route path="/case/:slug" element={<Case language={language} />} />
     <Route path="/resume" element={<Resume language={language} />} />

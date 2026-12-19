@@ -1646,3 +1646,33 @@ a:hover::after,a:focus-visible::after { width:100% }
   .language-switch > span { display:none }
   .header-actions { gap:6px }
 }
+
+/* Only animate arriving blocks. Print and reduced motion use the final layout. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes reveal-block {
+    from { opacity:0; translate:0 var(--reveal-distance, 24px) }
+    to { opacity:1; translate:0 0 }
+  }
+  @keyframes settle-cover {
+    from { scale:1.045 }
+    to { scale:1 }
+  }
+  .reveal-in {
+    animation:reveal-block 560ms cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms) backwards;
+  }
+  .reveal-in:is(.stack-row,.cv-detail) {
+    --reveal-distance:14px;
+    animation-duration:420ms;
+  }
+  .reveal-in :is(.project-cover,.featured-image) img,
+  .portrait.reveal-in img {
+    animation:settle-cover 760ms cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms) backwards;
+  }
+  .reveal-in:focus-within { opacity:1!important; translate:none!important }
+  @media (min-width:701px) {
+    .project-card:nth-child(even) { --reveal-delay:85ms }
+  }
+  @media (min-width:1101px) {
+    .contact-card,.about-heading { --reveal-delay:85ms }
+  }
+}
