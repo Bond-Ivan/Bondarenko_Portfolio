@@ -110,8 +110,8 @@ export const projects: Project[] = [
       en: 'From setting up a company in Russia to resolving a dispute with a business partner, visitors can find the right service and get to know the lawyers.',
       zh: '无论是想在俄罗斯成立公司、审核租赁合同，还是解决合伙人之间的纠纷，访客都能在网站上找到相关服务，了解律师团队。',
     },
-    cover: '/img/bm-pravo-2026.png',
-    image: '/img/bm-pravo-2026.png',
+    cover: '/img/bm-pravo-2026.webp',
+    image: '/img/bm-pravo-2026.webp',
     accent: '#0c1830',
     url: 'http://bmpravo.com/',
     overview: [

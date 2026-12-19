@@ -27,7 +27,7 @@
   box-sizing:border-box
 }
 html {
-  scroll-padding-top:80px
+  scroll-padding-top:8px
 }
 body {
   margin:0;
@@ -245,14 +245,13 @@ svg.arrow {
   right:0;
   bottom:75px;
   width:55%;
-  background-image:url('./assets/hero-vinyl-cutout.webp');
-  background-repeat:no-repeat;
-  background-position:right center;
-  background-size:contain;
   pointer-events:none
 }
-.hero-visual figcaption {
-  display:none
+.hero-visual img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:right center
 }
 .hero-footer {
   display:flex;
@@ -552,7 +551,7 @@ svg.arrow {
 }
 .contact-card input,.contact-card textarea {
   width:100%;
-  border:1px solid #c9c9c5;
+  border:1px solid #858991;
   border-radius:2px;
   background:#fff;
   color:#11141b;
@@ -570,7 +569,9 @@ svg.arrow {
   margin-bottom:27px
 }
 .contact-card input:focus,.contact-card textarea:focus {
-  border-color:#193ec1
+  border-color:#193ec1;
+  outline:2px solid #193ec1;
+  outline-offset:1px
 }
 .contact-card [aria-invalid=true] {
   border-color:#a52b20
@@ -593,7 +594,8 @@ svg.arrow {
   margin-bottom:14px
 }
 .form-error p { margin:0 0 8px }
-.form-error a { color:#11141b; text-decoration:none }
+.form-error button { color:#11141b; background:none; border:0; padding:6px 0; text-align:left }
+.form-error button:hover { text-decoration:underline }
 .submit-button {
   align-self:flex-start;
   min-width:265px
@@ -703,7 +705,7 @@ svg.arrow {
   padding:18px 0 38px
 }
 .case-details h2 {
-  font-size:30px
+  font-size:clamp(22px,3vw,30px)
 }
 .case-details p {
   font-size:22px;
@@ -816,14 +818,14 @@ svg.arrow {
     gap:12px
   }
   .hero-visual {
+    display:block;
     position:relative;
     top:auto;
     right:auto;
     bottom:auto;
     width:min(100%,720px);
     aspect-ratio:3/2;
-    margin:12px auto 0;
-    background-position:center
+    margin:12px auto 0
   }
   .hero-content {
     width:100%
@@ -847,7 +849,7 @@ svg.arrow {
     font-size:28px
   }
   .contacts-copy h2 {
-    font-size:60px
+    font-size:clamp(44px,6.1vw,60px)
   }
   .about-layout {
     gap:48px
@@ -1052,15 +1054,6 @@ svg.arrow {
   .hero-visual {
     margin-top:20px
   }
-  .hero-visual figcaption {
-    display:block;
-    position:absolute;
-    bottom:-19px;
-    left:0;
-    right:0;
-    color:#b9c3d6;
-    font-size:14px
-  }
   .hero-actions {
     display:flex;
     flex-direction:column;
@@ -1088,7 +1081,7 @@ svg.arrow {
     gap:12px
   }
   .section-heading h2 {
-    font-size:54px
+    font-size:clamp(40px,12vw,54px)
   }
   .section-heading span {
     padding-top:15px
@@ -1433,7 +1426,7 @@ svg.arrow {
 .case-image--bm-pravo,
 .case-image--bm-pravo:not(.case-image--framed) {
   height:auto;
-  aspect-ratio:3456/1473;
+  aspect-ratio:3456/1922;
   padding:0;
   background:#0c1830;
 }
@@ -1444,7 +1437,7 @@ svg.arrow {
 }
 
 @media (max-width:700px) {
-  .project-cover.project-cover--bm-pravo { height:auto; aspect-ratio:3456/1473; }
+  .project-cover.project-cover--bm-pravo { height:auto; aspect-ratio:3456/1922; }
   .project-cover.project-cover--bm-pravo img { width:100%; height:100%; }
 }
 
@@ -1556,7 +1549,7 @@ a:hover::after,a:focus-visible::after { width:100% }
   font-display: swap;
   unicode-range: U+2E80-9FFF,U+FF00-FFEF;
 }
-:root:lang(zh), .language-switch button:lang(zh) {
+:root:lang(zh) {
   font-family: Onest, "Portfolio SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   line-break: strict;
 }
@@ -1586,7 +1579,7 @@ a:hover::after,a:focus-visible::after { width:100% }
   .header-inner { gap:8px }
 }
 @media(max-width:420px) {
-  .brand strong { font-size:clamp(15px,4.7vw,19px) }
+  .brand strong { font-size:clamp(15px,4.4vw,18px) }
   .brand span { font-size:11px }
   .language-switch { gap:2px }
   .language-switch button { font-size:12px }
@@ -1606,4 +1599,50 @@ a:hover::after,a:focus-visible::after { width:100% }
 @media(max-width:420px) {
   .hero h1:not(:lang(zh)) { font-size:clamp(27px,8.35vw,35px) }
   .experience h2 { font-size:clamp(32px,9vw,38px) }
+}
+
+.contact-notice {
+  font-size:14px;
+  line-height:1.45;
+  margin:-4px 0 18px;
+  color:#4c5260;
+}
+.contact-card input::placeholder,.contact-card textarea::placeholder {
+  color:#646b78;
+  opacity:1;
+}
+.language-switch button { min-width:28px; min-height:40px }
+.language-switch button:lang(zh) {
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  min-width:32px;
+}
+.mobile-menu-links { padding-top:24px }
+.mobile-menu-links a { display:flex; align-items:center; min-height:40px }
+.menu-button { align-items:center }
+@media (max-width:780px) {
+  .menu-button { width:40px; height:44px }
+  .language-switch { gap:2px }
+  .language-switch button { min-width:30px; min-height:44px }
+  .language-switch button:lang(zh) { min-width:34px }
+  .mobile-menu { overscroll-behavior:contain; padding-bottom:max(24px,env(safe-area-inset-bottom)) }
+  .hero-actions { margin-top:24px }
+  .hero-actions .text-link,.featured-info .button { display:inline-flex; align-items:center; min-height:44px; gap:8px }
+}
+@media (max-width:359px) {
+  .brand strong { font-size:14px }
+  .brand span { font-size:10px }
+  .language-switch { gap:1px }
+  .language-switch button { min-width:26px }
+  .menu-button { width:34px }
+}
+
+@media (min-width:781px) and (max-width:900px) {
+  .desktop-nav { gap:11px }
+  .header-inner { gap:10px }
+  .brand strong { font-size:19px }
+}
+@media (max-width:440px) {
+  .header-inner { width:calc(100% - 28px) }
+  .language-switch > span { display:none }
+  .header-actions { gap:6px }
 }
