@@ -165,23 +165,58 @@ svg.arrow {
   align-items:center;
   gap:24px
 }
-.language-switch {
+.locale-picker { position:relative; flex:none }
+.locale-picker button {
   display:flex;
   align-items:center;
-  gap:5px;
-  color:#9da9be;
-  font-size:11px
-}
-.language-switch button {
-  padding:3px 0;
-  color:inherit;
-  background:none;
+  gap:7px;
+  min-height:44px;
+  background:transparent;
   border:0;
-  font-size:11px
+  color:inherit;
+  font-size:14px;
+  transition:background-color .18s,color .18s;
 }
-.language-switch button[aria-pressed=true] {
-  color:#fff;
-  font-weight:700
+.locale-trigger {
+  padding:0 6px;
+  font-weight:600;
+}
+.locale-trigger svg:last-child { color:#b9c3d6; transition:transform .22s }
+.locale-trigger[aria-expanded=true] svg:last-child { transform:rotate(180deg) }
+.locale-picker .locale-trigger:is(:hover,[aria-expanded=true]) { color:#ff782e }
+.locale-options {
+  position:absolute;
+  right:0;
+  top:calc(100% + 6px);
+  width:186px;
+  background:#111a2c;
+  border:1px solid #344051;
+  box-shadow:0 14px 36px #060e2066;
+  border-radius:8px;
+  padding:6px;
+  max-height:calc(100dvh - 92px);
+  overflow:auto;
+  transform-origin:top right;
+}
+.locale-options[aria-hidden=true] {
+  visibility:hidden;
+  pointer-events:none;
+  opacity:0;
+  transform:translateY(-6px) scale(.98);
+}
+.locale-options button {
+  width:100%;
+  justify-content:space-between;
+  padding:0 12px;
+  border-radius:4px;
+  color:#e7edf7;
+  font-size:15px;
+}
+.locale-options button:lang(zh) { font-family:"Portfolio SC","PingFang SC","Microsoft YaHei",sans-serif }
+.locale-options button:is(:hover,:focus-visible) { background:#202e46 }
+.locale-options button[aria-pressed=true] { color:#ff8b4e; font-weight:600 }
+@media (prefers-reduced-motion:no-preference) {
+  .locale-options { transition:opacity .18s, transform .2s ease-out, visibility .2s }
 }
 .resume-header {
   margin-left:3px
@@ -1012,12 +1047,6 @@ svg.arrow {
   .header-inner {
     width:calc(100% - 40px)
   }
-  .language-switch {
-    font-size:12px
-  }
-  .language-switch button {
-    font-size:12px
-  }
   .hero-content {
     padding-top:40px
   }
@@ -1550,9 +1579,6 @@ a:hover::after,a:focus-visible::after { width:100% }
   font-family: Onest, "Portfolio SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   line-break: strict;
 }
-.language-switch { white-space: nowrap; flex-shrink: 0 }
-.language-switch button { min-height: 36px; min-width: 22px; font-size: 13px }
-.language-switch button:lang(zh) { min-width: 28px }
 :lang(zh) :is(h1,h2,h3,.eyebrow,.hero-eyebrow,.brand strong) {
   letter-spacing: 0;
   line-height: 1.24;
@@ -1578,8 +1604,6 @@ a:hover::after,a:focus-visible::after { width:100% }
 @media(max-width:420px) {
   .brand strong { font-size:clamp(15px,4.4vw,18px) }
   .brand span { font-size:11px }
-  .language-switch { gap:2px }
-  .language-switch button { font-size:12px }
   .menu-button { width:27px }
 }
 @media(max-width:359px) {
@@ -1608,19 +1632,11 @@ a:hover::after,a:focus-visible::after { width:100% }
   color:#646b78;
   opacity:1;
 }
-.language-switch button { min-width:28px; min-height:40px }
-.language-switch button:lang(zh) {
-  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-  min-width:32px;
-}
 .mobile-menu-links { padding-top:24px }
 .mobile-menu-links a { display:flex; align-items:center; min-height:40px }
 .menu-button { align-items:center }
 @media (max-width:780px) {
   .menu-button { width:40px; height:44px }
-  .language-switch { gap:2px }
-  .language-switch button { min-width:30px; min-height:44px }
-  .language-switch button:lang(zh) { min-width:34px }
   .mobile-menu { overscroll-behavior:contain; padding-bottom:max(24px,env(safe-area-inset-bottom)) }
   .hero-actions { margin-top:24px }
   .hero-actions .text-link,.featured-info .button { display:inline-flex; align-items:center; min-height:44px; gap:8px }
@@ -1628,8 +1644,6 @@ a:hover::after,a:focus-visible::after { width:100% }
 @media (max-width:359px) {
   .brand strong { font-size:14px }
   .brand span { font-size:10px }
-  .language-switch { gap:1px }
-  .language-switch button { min-width:26px }
   .menu-button { width:34px }
 }
 
@@ -1640,7 +1654,6 @@ a:hover::after,a:focus-visible::after { width:100% }
 }
 @media (max-width:440px) {
   .header-inner { width:calc(100% - 28px) }
-  .language-switch > span { display:none }
   .header-actions { gap:6px }
 }
 
@@ -1700,4 +1713,19 @@ a:hover::after,a:focus-visible::after { width:100% }
   @media (min-width:1101px) {
     .contact-card,.about-heading { --reveal-delay:85ms }
   }
+}
+
+/* Allow longer navigation labels and translations at compact widths. */
+@media(min-width:781px) and (max-width:950px) {
+  .header-inner { width:calc(100% - 32px); gap:10px }
+  .desktop-nav { gap:10px }
+  .desktop-nav a,.resume-header { font-size:13px; white-space:nowrap }
+  .header-actions { gap:6px }
+  .brand strong { font-size:18px }
+}
+@media(max-width:700px) {
+  .section-heading h2:lang(de),.section-heading h2:lang(es) { font-size:clamp(28px,8.5vw,44px) }
+  .stack h2:lang(es) { font-size:clamp(42px,13vw,54px) }
+  .experience h2:lang(de) { font-size:clamp(28px,8.2vw,46px) }
+  .cv-section-heading h2,.case-details h2,.stack-row strong { hyphens:auto; overflow-wrap:anywhere }
 }

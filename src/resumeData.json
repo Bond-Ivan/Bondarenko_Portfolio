@@ -2,22 +2,30 @@
   "name": {
     "ru": "Иван Дмитриевич Бондаренко",
     "en": "Ivan Dmitrievich Bondarenko",
-    "zh": "伊万·德米特里耶维奇·邦达连科"
+    "zh": "伊万·德米特里耶维奇·邦达连科",
+    "de": "Ivan Dmitrievich Bondarenko",
+    "es": "Ivan Dmitrievich Bondarenko"
   },
   "title": {
     "ru": "Frontend-разработчик · React и TypeScript",
     "en": "Frontend Developer · React and TypeScript",
-    "zh": "前端开发工程师 · React 与 TypeScript"
+    "zh": "前端开发工程师 · React 与 TypeScript",
+    "de": "Frontend-Entwickler · React und TypeScript",
+    "es": "Desarrollador frontend · React y TypeScript"
   },
   "location": {
     "ru": "Москва, Россия",
     "en": "Moscow, Russia",
-    "zh": "俄罗斯，莫斯科"
+    "zh": "俄罗斯，莫斯科",
+    "de": "Moskau, Russland",
+    "es": "Moscú, Rusia"
   },
   "summary": {
     "ru": "Разрабатываю корпоративные веб-приложения на React и TypeScript: от проработки требований и архитектуры компонентов до выпуска в production. Работал со сложной бизнес-логикой, формами, REST API и автоматизированным тестированием. Участвую в технических решениях, Code Review и развитии команды.",
     "en": "I build corporate web applications with React and TypeScript, from requirements and component architecture through production release. My work covers complex business logic, forms, REST APIs and automated testing. I contribute to technical decisions, code reviews and team development.",
-    "zh": "我使用 React 和 TypeScript 开发企业级 Web 应用，参与从需求分析、组件架构设计到生产环境发布的全过程。熟悉复杂业务逻辑、表单开发、REST API 集成和自动化测试，参与技术决策、代码审查和团队成员培养。"
+    "zh": "我使用 React 和 TypeScript 开发企业级 Web 应用，参与从需求分析、组件架构设计到生产环境发布的全过程。熟悉复杂业务逻辑、表单开发、REST API 集成和自动化测试，参与技术决策、代码审查和团队成员培养。",
+    "de": "Ich entwickle Webanwendungen für Unternehmen mit React und TypeScript. Ich begleite den gesamten Prozess von der Anforderungsanalyse über die Komponentenarchitektur bis zum Produktivbetrieb. Meine Schwerpunkte sind komplexe Geschäftslogik, Formulare, REST-APIs und automatisierte Tests. Ich wirke an technischen Entscheidungen, Code-Reviews und der Weiterentwicklung des Teams mit.",
+    "es": "Desarrollo aplicaciones web empresariales con React y TypeScript, desde el análisis de requisitos y la arquitectura de componentes hasta el despliegue en producción. Trabajo con lógica de negocio compleja, formularios, API REST y pruebas automatizadas. Participo en las decisiones técnicas, la revisión de código y la formación del equipo."
   },
   "contacts": {
     "email": "bond.front@gmail.com",
@@ -33,54 +41,74 @@
       "period": {
         "ru": "Апрель 2024 — настоящее время",
         "en": "April 2024 — present",
-        "zh": "2024 年 4 月至今"
+        "zh": "2024 年 4 月至今",
+        "de": "April 2024 – heute",
+        "es": "Abril de 2024 – actualidad"
       },
       "company": {
         "ru": "Райффайзенбанк",
         "en": "Raiffeisenbank",
-        "zh": "Raiffeisenbank"
+        "zh": "Raiffeisenbank",
+        "de": "Raiffeisenbank",
+        "es": "Raiffeisenbank"
       },
       "role": {
         "ru": "Frontend-разработчик",
         "en": "Frontend Developer",
-        "zh": "前端开发工程师"
+        "zh": "前端开发工程师",
+        "de": "Frontend-Entwickler",
+        "es": "Desarrollador frontend"
       },
       "url": "https://www.raiffeisen.ru/",
       "intro": {
         "ru": "Разработка внутренней маркетинговой платформы для управления кампаниями, аудиториями, контентом и клиентскими коммуникациями. Работа в команде из двух frontend-разработчиков; самостоятельное ведение задач от требований до production.",
         "en": "Developing an internal marketing platform for campaigns, audiences, content and customer communications. Working in a two-person frontend team and delivering features independently from requirements to production.",
-        "zh": "在两人前端团队中开发内部营销平台，管理营销活动、目标受众、内容和客户沟通。从需求分析到上线，独立负责功能交付。"
+        "zh": "在两人前端团队中开发内部营销平台，管理营销活动、目标受众、内容和客户沟通。从需求分析到上线，独立负责功能交付。",
+        "de": "Ich entwickle eine interne Marketingplattform für Kampagnen, Zielgruppen, Inhalte und Kundenkommunikation. In einem zweiköpfigen Frontend-Team betreue ich Funktionen eigenständig von der Anforderungsanalyse bis zum Produktivstart.",
+        "es": "Desarrollo una plataforma interna de marketing para gestionar campañas, audiencias, contenidos y comunicaciones con clientes. En un equipo de frontend de dos personas, me encargo de funcionalidades completas, desde los requisitos hasta la puesta en producción."
       },
       "bullets": [
         {
           "ru": "Участвовал в разделении процесса маркетинговых активностей на Campaigns и Content Registry: контент и условия его показа стали управляться независимо, а материалы — переиспользоваться в разных кампаниях.",
           "en": "Helped split marketing activities into Campaigns and Content Registry, enabling independent management of content and display rules and reuse across campaigns.",
-          "zh": "参与将营销业务拆分为营销活动和内容库两个模块，使内容与展示规则可以独立管理，同一份素材可用于多个活动。"
+          "zh": "参与将营销业务拆分为营销活动和内容库两个模块，使内容与展示规则可以独立管理，同一份素材可用于多个活动。",
+          "de": "Ich war an der Aufteilung des Marketingmoduls in Kampagnen und Inhaltsverwaltung beteiligt. Dadurch lassen sich Inhalte unabhängig von den Anzeigeregeln verwalten und in mehreren Kampagnen wiederverwenden.",
+          "es": "Participé en la división del módulo de marketing en campañas y catálogo de contenidos. Así se pueden gestionar por separado los contenidos y las reglas de visualización, y reutilizar los contenidos en distintas campañas."
         },
         {
           "ru": "Реализовал ключевые части реестра контента, многошагового конструктора кампаний и интерфейсов управления аудиториями: сложная бизнес-логика, динамические формы, валидация и REST API.",
           "en": "Built key parts of the content registry, multi-step campaign builder and audience management interfaces, including complex business logic, dynamic forms, validation and REST API integration.",
-          "zh": "开发内容库、多步骤营销活动创建向导和受众管理界面的核心功能，处理复杂业务逻辑、动态表单、数据校验及 REST API 对接。"
+          "zh": "开发内容库、多步骤营销活动创建向导和受众管理界面的核心功能，处理复杂业务逻辑、动态表单、数据校验及 REST API 对接。",
+          "de": "Ich entwickelte zentrale Bereiche der Inhaltsverwaltung, des mehrstufigen Kampagnenassistenten und der Zielgruppenverwaltung mit komplexer Geschäftslogik, dynamischen Formularen, Validierung und REST-API-Anbindung.",
+          "es": "Desarrollé partes clave del catálogo de contenidos, del asistente de creación de campañas por pasos y de la gestión de audiencias. Implementé lógica de negocio compleja, formularios dinámicos, validación e integración con API REST."
         },
         {
           "ru": "Разработал более девяти переиспользуемых UI-компонентов. Рефакторинг выбора аудитории сократил код формы на 63% и позволил применять общую логику в трёх местах приложения.",
           "en": "Created 9+ reusable UI components. Refactoring audience selection reduced form code by 63% and reused the shared logic in three parts of the application.",
-          "zh": "开发了 9 个以上可复用的 UI 组件。重构受众选择功能后，表单代码量减少了 63%，抽取出的通用逻辑在三处复用。"
+          "zh": "开发了 9 个以上可复用的 UI 组件。重构受众选择功能后，表单代码量减少了 63%，抽取出的通用逻辑在三处复用。",
+          "de": "Ich erstellte mindestens neun wiederverwendbare UI-Komponenten. Durch das Refactoring der Zielgruppenauswahl reduzierte ich den Formularcode um 63 % und nutzte dieselbe Logik in drei Anwendungsbereichen.",
+          "es": "Creé al menos nueve componentes de interfaz reutilizables. Al refactorizar la selección de audiencias, reduje el código del formulario en un 63 % y reutilicé la lógica en tres áreas de la aplicación."
         },
         {
           "ru": "Написал не менее 90 автоматизированных тестовых сценариев; проводил Code Review, участвовал в рефакторинге и технических решениях.",
           "en": "Wrote at least 90 automated test scenarios; conducted code reviews and contributed to refactoring and technical decisions.",
-          "zh": "编写了至少 90 个自动化测试场景，参与代码审查、重构和技术决策。"
+          "zh": "编写了至少 90 个自动化测试场景，参与代码审查、重构和技术决策。",
+          "de": "Ich automatisierte mindestens 90 Testszenarien, führte Code-Reviews durch und wirkte an Refactorings und technischen Entscheidungen mit.",
+          "es": "Automaticé al menos 90 escenarios de prueba, revisé código y participé en tareas de refactorización y en decisiones técnicas."
         },
         {
           "ru": "Добавил идентификатор страницы в 32 точки формирования аналитических событий маркетинговых коммуникаций.",
           "en": "Added a page identifier to 32 marketing communication analytics event points.",
-          "zh": "为营销触达分析的 32 个事件埋点添加页面标识。"
+          "zh": "为营销触达分析的 32 个事件埋点添加页面标识。",
+          "de": "Ich ergänzte das Event-Tracking für die Marketingkommunikation an 32 Stellen um eine Seiten-ID.",
+          "es": "Incorporé el identificador de página en 32 puntos donde se registran eventos para analizar las comunicaciones de marketing."
         },
         {
           "ru": "Помогал стажёру освоиться в проекте и работал с системными аналитиками, backend-разработчиками и QA-инженерами.",
           "en": "Mentored an intern and collaborated with systems analysts, backend developers and QA engineers.",
-          "zh": "指导实习生熟悉项目，与系统分析师、后端开发人员和测试工程师协作。"
+          "zh": "指导实习生熟悉项目，与系统分析师、后端开发人员和测试工程师协作。",
+          "de": "Ich betreute einen Praktikanten und arbeitete mit Systemanalysten, Backend-Entwicklern und QA-Fachleuten zusammen.",
+          "es": "Guié a un desarrollador en prácticas y colaboré con analistas de sistemas, desarrolladores backend y especialistas en calidad de software."
         }
       ],
       "stack": "React, TypeScript, JavaScript, React Hook Form, Yup, TanStack Query, REST API, Jest, React Testing Library, Playwright, Git, GitLab CI/CD"
@@ -89,34 +117,46 @@
       "period": {
         "ru": "Февраль — март 2024",
         "en": "February — March 2024",
-        "zh": "2024 年 2 月至 3 月"
+        "zh": "2024 年 2 月至 3 月",
+        "de": "Februar – März 2024",
+        "es": "Febrero – marzo de 2024"
       },
       "company": {
         "ru": "Банк ДОМ.РФ",
         "en": "DOM.RF Bank",
-        "zh": "DOM.RF 银行"
+        "zh": "DOM.RF 银行",
+        "de": "Bank DOM.RF",
+        "es": "Banco DOM.RF"
       },
       "role": {
         "ru": "Тестировщик ПО",
         "en": "Software QA Engineer",
-        "zh": "软件测试工程师"
+        "zh": "软件测试工程师",
+        "de": "Softwaretester (QA)",
+        "es": "Ingeniero de calidad de software"
       },
       "url": "https://дом.рф/",
       "intro": {
         "ru": "Функциональное, регрессионное и UI-тестирование веб-приложений.",
         "en": "Functional, regression and UI testing of web applications.",
-        "zh": "负责 Web 应用的功能测试、回归测试和用户界面测试。"
+        "zh": "负责 Web 应用的功能测试、回归测试和用户界面测试。",
+        "de": "Ich führte Funktions-, Regressions- und Oberflächentests für Webanwendungen durch.",
+        "es": "Realicé pruebas funcionales, de regresión y de interfaz de usuario en aplicaciones web."
       },
       "bullets": [
         {
           "ru": "Составлял тест-кейсы и матрицу покрытия требований, выявлял и документировал дефекты.",
           "en": "Prepared test cases and requirements coverage matrices; identified and documented defects.",
-          "zh": "编写测试用例和需求覆盖矩阵，发现并记录缺陷。"
+          "zh": "编写测试用例和需求覆盖矩阵，发现并记录缺陷。",
+          "de": "Ich erstellte Testfälle und Matrizen zur Anforderungsabdeckung und dokumentierte die gefundenen Fehler.",
+          "es": "Preparé casos de prueba y matrices de cobertura de requisitos. Identifiqué y documenté defectos."
         },
         {
           "ru": "Использовал Chrome DevTools для диагностики и проверял функциональность перед релизами.",
           "en": "Used Chrome DevTools for diagnostics and verified functionality before releases.",
-          "zh": "使用 Chrome DevTools 排查问题，在版本发布前验证功能。"
+          "zh": "使用 Chrome DevTools 排查问题，在版本发布前验证功能。",
+          "de": "Mit Chrome DevTools analysierte ich Fehler und prüfte die Funktionen vor der Veröffentlichung.",
+          "es": "Utilicé Chrome DevTools para diagnosticar errores y verifiqué las funcionalidades antes de cada lanzamiento."
         }
       ],
       "stack": "Chrome DevTools"
@@ -125,39 +165,53 @@
       "period": {
         "ru": "Сентябрь — ноябрь 2023",
         "en": "September — November 2023",
-        "zh": "2023 年 9 月至 11 月"
+        "zh": "2023 年 9 月至 11 月",
+        "de": "September – November 2023",
+        "es": "Septiembre – noviembre de 2023"
       },
       "company": {
         "ru": "Фриланс и собственные проекты",
         "en": "Freelance and personal projects",
-        "zh": "自由职业与个人项目"
+        "zh": "自由职业与个人项目",
+        "de": "Freiberufliche Tätigkeit und eigene Projekte",
+        "es": "Trabajo independiente y proyectos personales"
       },
       "role": {
         "ru": "Frontend-разработчик",
         "en": "Frontend Developer",
-        "zh": "前端开发工程师"
+        "zh": "前端开发工程师",
+        "de": "Frontend-Entwickler",
+        "es": "Desarrollador frontend"
       },
       "url": "https://bond-ivan.github.io/Bondarenko_Portfolio/",
       "intro": {
         "ru": "Разработка сайтов и лендингов с нуля для собственных проектов и частных заказов.",
         "en": "Built websites and landing pages from scratch for personal projects and private clients.",
-        "zh": "为个人项目和客户从零开发网站与落地页。"
+        "zh": "为个人项目和客户从零开发网站与落地页。",
+        "de": "Ich erstellte Websites und Landingpages für eigene Projekte und Privatkunden von Grund auf.",
+        "es": "Creé sitios web y páginas de destino desde cero para proyectos propios y clientes particulares."
       },
       "bullets": [
         {
           "ru": "С партнёром разрабатывал, запускал и сопровождал проект Cripto dog в криптовалютной тематике.",
           "en": "Co-developed, launched and maintained the crypto-related Cripto dog project with a partner.",
-          "zh": "与合作伙伴共同开发、上线并维护加密货币相关项目 Cripto dog。"
+          "zh": "与合作伙伴共同开发、上线并维护加密货币相关项目 Cripto dog。",
+          "de": "Gemeinsam mit einem Partner entwickelte, veröffentlichte und betreute ich das Kryptoprojekt Cripto dog.",
+          "es": "Junto con un socio, desarrollé, publiqué y mantuve Cripto dog, un proyecto sobre criptomonedas."
         },
         {
           "ru": "Реализовывал компонентную структуру React-приложений, маршрутизацию и управление состоянием.",
           "en": "Implemented component architecture, routing and state management in React applications.",
-          "zh": "在 React 应用中实现组件架构、路由和状态管理。"
+          "zh": "在 React 应用中实现组件架构、路由和状态管理。",
+          "de": "Ich setzte Komponentenarchitektur, Routing und Zustandsverwaltung in React-Anwendungen um.",
+          "es": "Implementé la arquitectura de componentes, el enrutamiento y la gestión del estado en aplicaciones React."
         },
         {
           "ru": "Адаптировал интерфейсы для мобильных и десктопных устройств, исправлял ошибки и развивал функциональность.",
           "en": "Made interfaces responsive across mobile and desktop, fixed bugs and extended features.",
-          "zh": "适配移动端和桌面端界面，修复缺陷并扩展功能。"
+          "zh": "适配移动端和桌面端界面，修复缺陷并扩展功能。",
+          "de": "Ich passte die Oberflächen für Mobilgeräte und Desktop an, behob Fehler und erweiterte den Funktionsumfang.",
+          "es": "Adapté las interfaces a móviles y equipos de escritorio, corregí errores y amplié las funcionalidades."
         }
       ],
       "stack": "React, JavaScript, HTML5, CSS3, Git"
@@ -169,12 +223,16 @@
       "institution": {
         "ru": "РГУ нефти и газа имени И. М. Губкина",
         "en": "Gubkin Russian State University of Oil and Gas",
-        "zh": "俄罗斯国立古勃金石油天然气大学"
+        "zh": "俄罗斯国立古勃金石油天然气大学",
+        "de": "Russische Staatliche Gubkin-Universität für Erdöl und Erdgas",
+        "es": "Universidad Estatal Rusa de Petróleo y Gas I. M. Gubkin"
       },
       "detail": {
         "ru": "Высшее образование · Юридический факультет, корпоративные отношения и информационные технологии",
         "en": "Higher education · Faculty of Law, corporate relations and information technology",
-        "zh": "高等教育 · 法学院，企业关系与信息技术方向"
+        "zh": "高等教育 · 法学院，企业关系与信息技术方向",
+        "de": "Hochschulabschluss · Juristische Fakultät, Schwerpunkt Unternehmensbeziehungen und Informationstechnologie",
+        "es": "Estudios universitarios · Facultad de Derecho, especialidad en relaciones corporativas y tecnologías de la información"
       }
     },
     {
@@ -182,12 +240,16 @@
       "institution": {
         "ru": "РГУ нефти и газа имени И. М. Губкина",
         "en": "Gubkin Russian State University of Oil and Gas",
-        "zh": "俄罗斯国立古勃金石油天然气大学"
+        "zh": "俄罗斯国立古勃金石油天然气大学",
+        "de": "Russische Staatliche Gubkin-Universität für Erdöl und Erdgas",
+        "es": "Universidad Estatal Rusa de Petróleo y Gas I. M. Gubkin"
       },
       "detail": {
         "ru": "Курс «Базы данных и экспертные системы» · Администратор базы данных",
         "en": "Course in Databases and Expert Systems · Database Administrator",
-        "zh": "《数据库与专家系统》课程 · 数据库管理员"
+        "zh": "《数据库与专家系统》课程 · 数据库管理员",
+        "de": "Kurs „Datenbanken und Expertensysteme“ · Datenbankadministrator",
+        "es": "Curso de bases de datos y sistemas expertos · Administrador de bases de datos"
       }
     }
   ],
@@ -196,52 +258,88 @@
       "label": {
         "ru": "Frontend и архитектура",
         "en": "Frontend and architecture",
-        "zh": "前端开发与架构"
+        "zh": "前端开发与架构",
+        "de": "Frontend und Architektur",
+        "es": "Frontend y arquitectura"
       },
-      "items": "React, TypeScript, JavaScript ES6+, Redux, Redux Toolkit, Zustand, React Router, SPA, i18next, Design Systems, Frontend Architecture",
-      "itemsZh": "React、TypeScript、JavaScript ES6+、Redux、Redux Toolkit、Zustand、React Router、单页应用（SPA）、i18next、设计系统、前端架构"
+      "items": {
+        "ru": "React, TypeScript, JavaScript ES6+, Redux, Redux Toolkit, Zustand, React Router, SPA, i18next, Design Systems, Frontend Architecture",
+        "en": "React, TypeScript, JavaScript ES6+, Redux, Redux Toolkit, Zustand, React Router, SPA, i18next, Design Systems, Frontend Architecture",
+        "zh": "React、TypeScript、JavaScript ES6+、Redux、Redux Toolkit、Zustand、React Router、单页应用（SPA）、i18next、设计系统、前端架构",
+        "de": "React, TypeScript, JavaScript ES6+, Redux, Redux Toolkit, Zustand, React Router, Single-Page-Applications (SPA), i18next, Designsysteme, Frontend-Architektur",
+        "es": "React, TypeScript, JavaScript ES6+, Redux, Redux Toolkit, Zustand, React Router, aplicaciones de una sola página (SPA), i18next, sistemas de diseño, arquitectura frontend"
+      }
     },
     {
       "label": {
         "ru": "Данные и формы",
         "en": "Data and forms",
-        "zh": "数据与表单"
+        "zh": "数据与表单",
+        "de": "Daten und Formulare",
+        "es": "Datos y formularios"
       },
-      "items": "TanStack Query, React Hook Form, Yup, REST API, Node.js"
+      "items": {
+        "ru": "TanStack Query, React Hook Form, Yup, REST API, Node.js",
+        "en": "TanStack Query, React Hook Form, Yup, REST API, Node.js",
+        "zh": "TanStack Query, React Hook Form, Yup, REST API, Node.js",
+        "de": "TanStack Query, React Hook Form, Yup, REST-APIs, Node.js",
+        "es": "TanStack Query, React Hook Form, Yup, API REST, Node.js"
+      }
     },
     {
       "label": {
         "ru": "Качество",
         "en": "Quality",
-        "zh": "质量保障"
+        "zh": "质量保障",
+        "de": "Qualitätssicherung",
+        "es": "Calidad de software"
       },
-      "items": "Jest, React Testing Library, Playwright, Unit Testing, E2E Testing, Performance Optimization, Code Review, Refactoring",
-      "itemsZh": "Jest、React Testing Library、Playwright、单元测试、端到端测试、性能优化、代码审查、重构"
+      "items": {
+        "ru": "Jest, React Testing Library, Playwright, Unit Testing, E2E Testing, Performance Optimization, Code Review, Refactoring",
+        "en": "Jest, React Testing Library, Playwright, Unit Testing, E2E Testing, Performance Optimization, Code Review, Refactoring",
+        "zh": "Jest、React Testing Library、Playwright、单元测试、端到端测试、性能优化、代码审查、重构",
+        "de": "Jest, React Testing Library, Playwright, Unit-Tests, End-to-End-Tests, Performanceoptimierung, Code-Reviews, Refactoring",
+        "es": "Jest, React Testing Library, Playwright, pruebas unitarias y de extremo a extremo, optimización del rendimiento, revisión de código, refactorización"
+      }
     },
     {
       "label": {
         "ru": "Вёрстка и инструменты",
         "en": "Layout and tooling",
-        "zh": "页面布局与工具"
+        "zh": "页面布局与工具",
+        "de": "Layout und Werkzeuge",
+        "es": "Maquetación y herramientas"
       },
-      "items": "HTML5, CSS3, Webpack, Vite, Git, GitLab, CI/CD"
+      "items": {
+        "ru": "HTML5, CSS3, Webpack, Vite, Git, GitLab, CI/CD",
+        "en": "HTML5, CSS3, Webpack, Vite, Git, GitLab, CI/CD",
+        "zh": "HTML5, CSS3, Webpack, Vite, Git, GitLab, CI/CD",
+        "de": "HTML5, CSS3, Webpack, Vite, Git, GitLab, CI/CD",
+        "es": "HTML5, CSS3, Webpack, Vite, Git, GitLab, CI/CD"
+      }
     }
   ],
   "languages": [
     {
       "ru": "Русский — родной",
       "en": "Russian — native",
-      "zh": "俄语（母语）"
+      "zh": "俄语（母语）",
+      "de": "Russisch – Muttersprache",
+      "es": "Ruso nativo"
     },
     {
       "ru": "Английский — B1",
       "en": "English — B1",
-      "zh": "英语（B1）"
+      "zh": "英语（B1）",
+      "de": "Englisch – B1",
+      "es": "Inglés B1"
     }
   ],
   "additional": {
     "ru": "Гражданство и разрешение на работу: Россия · полная занятость · гибридный, офисный или удалённый формат · готов к переезду и командировкам · водительские права категории B",
     "en": "Russian citizen with work authorization in Russia · full-time · hybrid, on-site or remote · open to relocation and business travel · category B driving licence",
-    "zh": "俄罗斯公民，可在俄罗斯合法工作。求职意向为全职，可接受混合办公、现场办公或远程工作，愿意搬迁及出差。持有 B 类驾驶证。"
+    "zh": "俄罗斯公民，可在俄罗斯合法工作。求职意向为全职，可接受混合办公、现场办公或远程工作，愿意搬迁及出差。持有 B 类驾驶证。",
+    "de": "Russische Staatsangehörigkeit und Arbeitsberechtigung in Russland · Vollzeit · hybrid, vor Ort oder remote · umzugs- und reisebereit · Führerschein Klasse B",
+    "es": "Ciudadanía rusa y permiso de trabajo en Rusia · Jornada completa · Modalidad híbrida, presencial o remota · Disponibilidad para traslados y viajes de trabajo · Permiso de conducir de categoría B"
   }
 }

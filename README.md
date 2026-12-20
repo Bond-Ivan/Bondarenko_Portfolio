@@ -1,6 +1,6 @@
 # Ivan Bondarenko · Portfolio
 
-React and TypeScript portfolio based on the supplied desktop and mobile layouts. The site includes five projects with case pages, commercial experience, stack, a résumé in Russian, English and Simplified Chinese, and a Formspree contact form.
+React and TypeScript portfolio based on the supplied desktop and mobile layouts. The site includes five projects with case pages, commercial experience, stack, a résumé in Russian, English, Simplified Chinese, German and Spanish, and a Formspree contact form.
 
 ## Local development
 
@@ -25,7 +25,7 @@ The contact form posts to the configured Formspree endpoint. Its recipient is ma
 
 ## Résumé PDFs
 
-The résumé page and all three downloadable PDFs use `src/resumeData.json`. The committed files in `public/resume/` are served directly by GitHub Pages. To regenerate the Russian and English PDFs after editing the data, run `python3 scripts/generate_resumes.py` with ReportLab and Noto Sans installed. If needed, set `RESUME_FONT_DIR` to a directory containing `NotoSans-Regular.ttf` and `NotoSans-Bold.ttf`.
+The résumé page and all five downloadable PDFs use `src/resumeData.json`. The committed files in `public/resume/` are served directly by GitHub Pages. To regenerate the Russian, English, German and Spanish PDFs after editing the data, run `python3 scripts/generate_resumes.py` with ReportLab and Noto Sans installed. If needed, set `RESUME_FONT_DIR` to a directory containing `NotoSans-Regular.ttf` and `NotoSans-Bold.ttf`.
 
 For Chinese text changes, install ReportLab and `fonttools[woff]`. Place the variable Noto Sans SC font from Google Fonts in an external directory as `NotoSansSC.ttf`. Run these commands from the repository root to refresh the web font subset and Chinese PDF.
 
