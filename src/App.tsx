@@ -266,7 +266,13 @@ function Case({ language }: { language: Language }) {
       </p>
     )}
     {project.slug === 'primal' && (
-      <p className="case-live-note">
+      <p className="case-live-note case-live-note--primal">
+        <span>{pick(
+          'Чтобы в полной мере оценить эффект параллакса, откройте PRIMAL на компьютере или ноутбуке и подвигайте мышью.',
+          'For the full parallax effect, open PRIMAL on a desktop or laptop and move your mouse.',
+          '建议在台式电脑或笔记本电脑上打开 PRIMAL，移动鼠标，体验完整的视差效果。',
+          language,
+        )}</span>
         <a href={project.url} target="_blank" rel="noopener noreferrer">
           {pick('Начать экспедицию', 'Begin expedition', '开始探险', language)} <Arrow />
         </a>
